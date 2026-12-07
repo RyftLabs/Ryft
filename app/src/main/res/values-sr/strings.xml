@@ -4315,9 +4315,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">Откључајте Signal</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">Користите подешавања за закључавање на Android уређају да откључате Signal.</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">Закључавање екрана је активирано и Signal је безбедно заштићен подешавањима за закључавање на вашем уређају. Откључајте Signal на исти начин на који бисте иначе откључали телефон, што може бити помоћу откључавања лицем, откључавања отиском прста, PIN-а, лозинке или шаблона.</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">Обратите се подршци</string>
@@ -7019,11 +7019,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"Да бисте вратили садржај из резервне копије, инсталирајте нову копију Signal-а. Отворите апликацију и додирните „Врати резервну копију“, а затим пронађите фолдер резервне копије."</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">Укључена је опција „Оптимизуј меморијски простор Signal-а“. Искључите ту опцију ако желите да на резервној копији буду сви медији с вашег уређаја.</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">Прикажи подешавања</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">Настави без искључивања опције</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

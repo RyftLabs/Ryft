@@ -1128,11 +1128,11 @@
     <string name="preferences_storage__delete_all_now">Izbriši vse zdaj</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Optimizacijo shranjevanja je mogoče uporabljati samo s plačljivo ravnjo Varne varnostne kopije Signal. Vaša naročnina na varnostno kopiranje je še vedno v obdelavi in še ni aktivna. Poskusite pozneje.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Mediji bodo odstranjeni iz varnostne kopije v vaši napravi</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Z vklopom možnosti »Optimiziraj pomnilnik Signal« bodo stari mediji odstranjeni iz vaše naprave. Kadarkoli je lahko ponovno prenesete. Prav tako bodo stari mediji odstranjeni iz varnostne kopije v vaši napravi.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">Vklopi</string>
 
     <!-- MutedNotificationsScreen -->

@@ -140,7 +140,7 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
       messagingStyle.addMessage(NotificationCompat.MessagingStyle.Message(summary, System.currentTimeMillis(), person))
 
       val builder = NotificationCompat.Builder(context, NotificationChannels.getInstance().UNREAD_REMINDERS)
-        .setSmallIcon(R.drawable.ic_notification)
+        .setSmallIcon(R.drawable.ic_notification_ryft)
         .setLargeIcon(avatar.toLargeBitmap(context))
         .setContentText(summary)
         .setStyle(messagingStyle.takeIf { !hideAuthors })

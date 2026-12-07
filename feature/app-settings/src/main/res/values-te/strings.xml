@@ -1118,11 +1118,11 @@
     <string name="preferences_storage__delete_all_now">ఇప్పుడు అన్నీ తొలిగించండి</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">నిల్వ అనుకూలీకరణ Signal సురక్షిత బ్యాకప్‌ల చెల్లింపు శ్రేణితో మాత్రమే ఉపయోగించబడుతుంది. మీ బ్యాకప్‌ల సబ్‌స్క్రిప్షన్ ఇప్పటికీ ప్రాసెస్ చేయబడుతోంది మరియు ఇంకా యాక్టివ్‌గా లేదు. దయచేసి తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">మీ పరికరంలోని బ్యాకప్ నుండి మీడియా తొలగించబడుతుంది.</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">\"Signal నిల్వను ఆప్టిమైజ్ చేయండి\"ని ఆన్ చేయడం ద్వారా, పాత మీడియా మీ పరికరం నుండి తొలగించబడుతుంది. మీరు దీన్ని ఎప్పుడైనా మళ్ళీ డౌన్‌లోడ్ చేసుకోవచ్చు. ఇది మీ పరికరంలోని బ్యాకప్ నుండి పాత మీడియాను కూడా తొలగిస్తుంది.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">ఆన్ చేయండి</string>
 
     <!-- MutedNotificationsScreen -->

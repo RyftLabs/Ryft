@@ -4315,9 +4315,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">Signal അൺലോക്ക് ചെയ്യുക</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">Signal അൺലോക്ക് ചെയ്യാൻ നിങ്ങളുടെ Android ഉപകരണ ലോക്ക് ക്രമീകരണങ്ങൾ ഉപയോഗിക്കുക.</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">സ്‌ക്രീൻ ലോക്ക് ഓണാണ്, നിങ്ങളുടെ ഉപകരണ ലോക്ക് ക്രമീകരണങ്ങൾ വഴി Signal സുരക്ഷിതമായി പരിരക്ഷിക്കപ്പെട്ടിരിക്കുന്നു. സാധാരണയായി നിങ്ങളുടെ ഫോൺ അൺലോക്ക് ചെയ്യുന്ന അതേ രീതിയിൽ Signal-ഉം അൺലോക്ക് ചെയ്യുക, ഇത് ഫേസ് അൺലോക്ക്, ഫിംഗർപ്രിൻ്റ് അൺലോക്ക്, ഒരു PIN, പാസ്‌വേഡ് അല്ലെങ്കിൽ പാറ്റേൺ എന്നിവയിലായിരിക്കാം.</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">പിന്തുണയുമായി ബന്ധപ്പെടുക</string>
@@ -7019,11 +7019,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"ഒരു ബാക്കപ്പ് പുനഃസ്ഥാപിക്കാൻ, Signal-ന്റെ ഒരു പുതിയ പകർപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക. ആപ്പ് തുറന്ന് ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക ടാപ്പ് ചെയ്യുക, തുടർന്ന് ഒരു ബാക്കപ്പ് ഫയൽ കണ്ടെത്തുക."</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">നിങ്ങൾ \"Signal സംഭരണം ഒപ്റ്റിമൈസ് ചെയ്യുക\" ഓൺ ആക്കിയിട്ടുണ്ട്. നിങ്ങളുടെ ഉപകരണത്തിലെ ബാക്കപ്പിൽ എല്ലാ മീഡിയയും ഉൾപ്പെടുത്താൻ ആഗ്രഹിക്കുന്നുവെങ്കിൽ, ഈ ക്രമീകരണം ഓഫ് ചെയ്യുക.</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">ക്രമീകരണങ്ങൾ കാണുക</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">ഓഫ് ചെയ്യാതെ തുടരുക</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

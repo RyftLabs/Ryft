@@ -2843,7 +2843,7 @@
     <!-- KeyCachingService -->
     <string name="KeyCachingService_signal_passphrase_cached">ဖွင့်ရန် နှိပ်ပါ။</string>
     <string name="KeyCachingService_passphrase_cached">Signal ကိုဖွင့်လိုက်ပါပြီ</string>
-    <string name="KeyCachingService_lock">Lock Signal</string>
+    <string name="KeyCachingService_lock">Lock Ryft</string>
 
     <!-- MediaPreviewActivity -->
     <string name="MediaPreviewActivity_media_no_longer_available">မီဒီယာမရှိတော့ပါ</string>
@@ -4193,9 +4193,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">Signal ကို ပြန်ဖွင့်ပါ</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">Signal လော့ခ်ဖွင့်ရန် သင့် Android စက်၏ လော့ခ်ဆက်တင်ကို အသုံးပြုပါ။</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">မျက်နှာပြင်လော့ခ်ချထားပြီး Signal ကို သင့်စက်၏ လော့ခ်ဆက်တင်ဖြင့် လုံခြုံစွာ ကာကွယ်ထားပါသည်။ Signal ကို သင့်ဖုန်းအား ပုံမှန်လော့ခ်ဖွင့်သကဲ့သို့ပင် မျက်နှာဖြင့် လော့ခ်ဖွင့်ခြင်း လက်ဗွေဖြင့် လော့ခ်ဖွင့်ခြင်း၊ PIN တစ်ခု၊ စကားဝှက် သို့မဟုတ် ပုံစံတို့ဖြင့် လော့ခ်ဖွင့်နိုင်သည်။</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">ပံ့ပိုးမှုစင်တာသို့ ဆက်သွယ်ရန်</string>
@@ -6846,11 +6846,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"ဘက်ခ်အပ်ကို ပြန်ယူလိုလျှင် Signal မိတ္တူအသစ်ကို ထည့်သွင်းပါ။ အက်ပ်ကိုဖွင့်၍ ဘက်ခ်အပ်ကိုပြန်လည်ရယူပါကို နှိပ်ပြီး ဘက်ခ်အပ်ဖိုင်ကို ရှာဖွေရွေးပေးပါ။"</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">သင်သည် “Signal သိုလှောင်မှု အကောင်းဆုံးချိန်ညှိရန်” ကို ဖွင့်ထားပါသည်။ သင့်စက်ပေါ်ရှိ ဘက်ခ်အပ်တွင် မီဒီယာအားလုံး ပါဝင်စေလိုပါက ဤဆက်တင်ကို ပိတ်ထားပါ။</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">ဆက်တင်ကို ကြည့်ရန်</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">မပိတ်ဘဲ ဆက်လက်လုပ်ဆောင်ပါ</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

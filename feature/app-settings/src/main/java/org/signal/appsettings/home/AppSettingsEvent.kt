@@ -40,6 +40,9 @@ sealed interface AppSettingsEvent {
   /** The user tapped the appearance row. */
   data object AppearanceClicked : AppSettingsEvent
 
+  /** The user tapped the theme row. */
+  data object ThemeClicked : AppSettingsEvent
+
   /** The user tapped the chats row. */
   data object ChatsClicked : AppSettingsEvent
 

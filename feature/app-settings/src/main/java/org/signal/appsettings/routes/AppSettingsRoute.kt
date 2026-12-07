@@ -115,6 +115,10 @@ sealed interface AppSettingsRoute : Parcelable, DetailNavKey {
     data class Username(val mode: UsernameEditMode = UsernameEditMode.NORMAL) : AccountRoute
   }
 
+  /** The Ryft theme editor: presets, gradients, and custom colors. */
+  @Serializable
+  data object Theme : AppSettingsRoute
+
   @Serializable
   data object Payments : AppSettingsRoute
 

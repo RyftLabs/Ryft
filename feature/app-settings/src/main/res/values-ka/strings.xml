@@ -1118,11 +1118,11 @@
     <string name="preferences_storage__delete_all_now">ყველას წაშლა ახლავე</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">მეხსიერების ოპტიმიზაციის გამოყენება მხოლოდ Signal-ის სათადარიგო ასლების ფასიან ვერსიაზე შეიძლება. შენი სათადარიგო ასლების გამოწერა ჯერ კიდევ მუშავდება და აქტიური არაა. გთხოვთ, მოგვიანებით სცადე.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">შენი მოწყობილობის სათადარიგო ასლებიდან მედია ფაილები წაიშლება</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">\"Signal-ის მეხსიერების ოპტიმიზაციის\" ჩართვა შენი მოწყობილობიდან ძველ მედია ფაილებს გადაიტანს. მათ თავიდან გადმოწერას ნებისმიერ დროს შეძლებ. ეს ასევე წაშლის ძველ მედია ფაილებს შენი მოწყობილობის სათადარიგო ასლებიდან.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">ჩართვა</string>
 
     <!-- MutedNotificationsScreen -->

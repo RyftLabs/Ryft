@@ -1113,11 +1113,11 @@
     <string name="preferences_storage__delete_all_now">លុបទាំងអស់ឥឡូវនេះ</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">ការបង្កើនប្រសិទ្ធភាពទំហំផ្ទុកអាចប្រើបានតែជាមួយការបម្រុងទុកសុវត្ថិភាព Signal នៅក្នុងកម្រិតបង់ប្រាក់ប៉ុណ្ណោះ។ ការជាវការបម្រុងទុករបស់អ្នកកំពុងដំណើរការនៅឡើយ ហើយមិនទាន់សកម្មទេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">មេឌៀនឹងត្រូវបានលុបចេញពីការបម្រុងទុកនៅលើឧបករណ៍របស់អ្នក</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">ការបើក \"បង្កើនប្រសិទ្ធភាពទំហំផ្ទុកនៅលើ Signal\" នឹងផ្ទេរមេឌៀចាស់ៗពីឧបករណ៍របស់អ្នក។ អ្នកអាចទាញយកវាម្តងទៀតនៅពេលណាក៏បាន។ វាក៏នឹងលុបមេឌៀចាស់ៗចេញពីការបម្រុងទុកនៅលើឧបករណ៍របស់អ្នកផងដែរ។</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">បើក</string>
 
     <!-- MutedNotificationsScreen -->

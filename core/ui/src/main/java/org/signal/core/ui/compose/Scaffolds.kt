@@ -60,6 +60,7 @@ import androidx.window.core.layout.WindowSizeClass
 import org.signal.core.ui.R
 import org.signal.core.ui.WindowBreakpoint
 import org.signal.core.ui.compose.split.LocalIsDetailPaneRoot
+import org.signal.core.ui.compose.theme.RyftTheme
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.ui.detailPaneMaxContentWidth
 import org.signal.core.ui.horizontalPartitionDefaultSpacerSize
@@ -238,7 +239,10 @@ object Scaffolds {
     scrolledContainerColor: Color = SignalTheme.colors.colorSurface2,
     actions: @Composable RowScope.() -> Unit = {}
   ) {
+    val gradient = RyftTheme.appBarBrush()
+
     LargeTopAppBar(
+      modifier = if (gradient != null) Modifier.background(gradient) else Modifier,
       title = {
         Text(
           text = title,
@@ -259,8 +263,8 @@ object Scaffolds {
       actions = actions,
       scrollBehavior = scrollBehavior,
       colors = TopAppBarDefaults.topAppBarColors(
-        containerColor = containerColor,
-        scrolledContainerColor = scrolledContainerColor
+        containerColor = if (gradient != null) Color.Transparent else containerColor,
+        scrolledContainerColor = if (gradient != null) Color.Transparent else scrolledContainerColor
       )
     )
   }
@@ -316,13 +320,16 @@ object Scaffolds {
     actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
   ) {
+    val gradient = RyftTheme.appBarBrush()
+
     TopAppBar(
+      modifier = if (gradient != null) Modifier.background(gradient) else Modifier,
       title = { titleContent(scrollBehavior.state.contentOffset, title) },
       navigationIcon = navigationIconContent,
       scrollBehavior = scrollBehavior,
       colors = TopAppBarDefaults.topAppBarColors(
-        containerColor = containerColor,
-        scrolledContainerColor = scrolledContainerColor
+        containerColor = if (gradient != null) Color.Transparent else containerColor,
+        scrolledContainerColor = if (gradient != null) Color.Transparent else scrolledContainerColor
       ),
       actions = actions
     )

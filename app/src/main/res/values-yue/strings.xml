@@ -4193,9 +4193,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">解鎖 Signal</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">用你部 Android 機嘅鎖定設定嚟解鎖 Signal。</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">螢幕鎖定已經開咗，系統會用你部機嘅鎖定設定嚟保障 Signal 安全。解鎖 Signal 嘅方法同平時解鎖手機一樣，可以用臉部解鎖、指紋解鎖、PIN 碼、密碼或者圖案。</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">聯絡支援團隊</string>
@@ -6846,11 +6846,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"要還原一個備份嘅話，請首先重新裝過 Signal。開返個 APP 出嚟，㩒一下「還原備份」，然後揀返嗰一個備份檔案。"</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">你開咗「優化 Signal 儲存空間」。如果你想將全部媒體加晒喺裝置上備份，請閂咗呢個設定。</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">睇下設定</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">唔閂而繼續操作</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

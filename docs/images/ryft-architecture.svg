@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" fill="none" role="img" aria-label="Ryft architecture: a new theme and branding layer over Signal's unchanged protocol, encryption, transport and database core.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06080F"/>
+      <stop offset="0.55" stop-color="#0A1020"/>
+      <stop offset="1" stop-color="#10182D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(280 120) rotate(35) scale(560 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientTransform="translate(1280 620) rotate(-35) scale(560 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10B981" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ryft" x1="88" y1="292" x2="508" y2="548" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="0.55" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="720" rx="48" fill="url(#bg)"/>
+  <rect width="1600" height="720" rx="48" fill="url(#grid)"/>
+  <circle cx="280" cy="120" r="520" fill="url(#glow)"/>
+  <circle cx="1280" cy="620" r="520" fill="url(#glow2)"/>
+
+  <g transform="translate(88 74)" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect width="196" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="22" y="25" fill="#C7D2EA" font-size="14" font-weight="650" letter-spacing="1.4">WHAT CHANGES</text>
+    <text x="0" y="116" fill="#FFFFFF" font-size="58" font-weight="750" letter-spacing="-2.2">Same engine. New paint.</text>
+    <text x="0" y="160" fill="#AAB6D0" font-size="22">Ryft is a presentation and branding layer over the Signal Android client.</text>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <g filter="url(#shadow)" transform="translate(88 248)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#2A315A"/>
+      <rect x="1" y="1" width="422" height="290" rx="33" fill="none" stroke="url(#ryft)" stroke-opacity="0.7"/>
+      <rect x="28" y="28" width="136" height="34" rx="17" fill="#7C3AED" fill-opacity="0.16"/>
+      <text x="46" y="50" fill="#C4B5FD" font-size="13" font-weight="700" letter-spacing="1.2">RYFT LAYER</text>
+      <text x="28" y="112" fill="#FFFFFF" font-size="25" font-weight="700">Themes · Icons · Branding</text>
+      <text x="28" y="148" fill="#AAB6D0" font-size="16">Compose color overrides, ten launcher icons,</text>
+      <text x="28" y="174" fill="#AAB6D0" font-size="16">and self-referential UI copy.</text>
+      <circle cx="36" cy="222" r="5" fill="#22D3EE"/>
+      <text x="50" y="228" fill="#DCE5F8" font-size="15">Stored as key-value settings</text>
+      <circle cx="36" cy="252" r="5" fill="#22D3EE"/>
+      <text x="50" y="258" fill="#DCE5F8" font-size="15">Reset returns to the built-in theme</text>
+    </g>
+
+    <g filter="url(#shadow)" transform="translate(588 248)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#28443A"/>
+      <rect x="28" y="28" width="152" height="34" rx="17" fill="#10B981" fill-opacity="0.14"/>
+      <text x="46" y="50" fill="#6EE7B7" font-size="13" font-weight="700" letter-spacing="1.2">SIGNAL CORE</text>
+      <text x="28" y="112" fill="#FFFFFF" font-size="25" font-weight="700">Protocol · Encryption</text>
+      <text x="28" y="148" fill="#AAB6D0" font-size="16">Message, crypto, networking, and database</text>
+      <text x="28" y="174" fill="#AAB6D0" font-size="16">paths were deliberately left alone.</text>
+      <g transform="translate(28 208)">
+        <rect width="24" height="20" rx="5" fill="none" stroke="#6EE7B7" stroke-width="1.6"/>
+        <path d="M6 20V15C6 11.686 8.686 9 12 9C15.314 9 18 11.686 18 15V20" fill="none" stroke="#6EE7B7" stroke-width="1.6"/>
+        <circle cx="12" cy="29" r="2" fill="#6EE7B7"/>
+      </g>
+      <text x="64" y="228" fill="#DCE5F8" font-size="15">No encryption or transport changes</text>
+      <circle cx="36" cy="258" r="5" fill="#6EE7B7"/>
+      <text x="50" y="264" fill="#DCE5F8" font-size="15">Same Signal account and message history</text>
+    </g>
+
+    <g filter="url(#shadow)" transform="translate(1088 248)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#263B58"/>
+      <rect x="28" y="28" width="156" height="34" rx="17" fill="#3A5BE0" fill-opacity="0.18"/>
+      <text x="46" y="50" fill="#AFC2FF" font-size="13" font-weight="700" letter-spacing="1.2">SIGNAL NETWORK</text>
+      <text x="28" y="112" fill="#FFFFFF" font-size="25" font-weight="700">Registration · Calls</text>
+      <text x="28" y="148" fill="#AAB6D0" font-size="16">Connects to Signal’s production service</text>
+      <text x="28" y="174" fill="#AAB6D0" font-size="16">as an unofficial client.</text>
+      <circle cx="36" cy="222" r="5" fill="#8EA8FF"/>
+      <text x="50" y="228" fill="#DCE5F8" font-size="15">Signal’s ToS still applies</text>
+      <circle cx="36" cy="252" r="5" fill="#8EA8FF"/>
+      <text x="50" y="258" fill="#DCE5F8" font-size="15">No affiliation or endorsement</text>
+    </g>
+  </g>
+
+  <g stroke="#5E6B87" stroke-width="2" stroke-linecap="round">
+    <path d="M520 394H568"/>
+    <path d="M558 384L570 394L558 404"/>
+    <path d="M1020 394H1068"/>
+    <path d="M1058 384L1070 394L1058 404"/>
+  </g>
+
+  <g transform="translate(88 596)" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect width="1424" height="1" fill="#FFFFFF" fill-opacity="0.08"/>
+    <circle cx="8" cy="40" r="5" fill="#4ADE80"/>
+    <text x="24" y="46" fill="#9AA7C0" font-size="17">The visual layer can change; the secure engine underneath cannot.</text>
+    <text x="1424" y="46" text-anchor="end" fill="#5F6C86" font-size="14">Based on Signal Android 8.38.2</text>
+  </g>
+</svg>

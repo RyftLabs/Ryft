@@ -1118,11 +1118,11 @@
     <string name="preferences_storage__delete_all_now">Slet alt nu</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Lageroptimering kan kun bruges, hvis du betaler for Sikre Signal-sikkerhedskopier. Dit abonnement på sikkerhedskopiering behandles og er endnu ikke aktivt. Prøv igen senere.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Medier fjernes fra sikkerhedskopien på denne enhed</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Når \"Optimer Signals lagerplads\" slås til, fjernes ældre medier fra din enhed for at frigøre plads. Du kan downloade det igen når som helst. Det fjerner også ældre medier fra sikkerhedskopien på denne enhed.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">Aktiver</string>
 
     <!-- MutedNotificationsScreen -->

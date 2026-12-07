@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" fill="none" role="img" aria-label="Ryft theme studio: six solid and gradient presets with deep customization.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1040" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06080F"/>
+      <stop offset="0.55" stop-color="#0A1020"/>
+      <stop offset="1" stop-color="#10182D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1260 180) rotate(120) scale(720 520)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientTransform="translate(300 880) rotate(-30) scale(620 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="violet" x1="112" y1="304" x2="488" y2="396" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C4DFF"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="612" y1="304" x2="988" y2="396" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E9F6E"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="1112" y1="304" x2="1488" y2="396" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E11D48"/>
+      <stop offset="1" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="112" y1="644" x2="488" y2="736" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="0.55" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="sunset" x1="612" y1="644" x2="988" y2="736" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F97316"/>
+      <stop offset="1" stop-color="#DB2777"/>
+    </linearGradient>
+    <linearGradient id="ocean" x1="1112" y1="644" x2="1488" y2="736" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1040" rx="48" fill="url(#bg)"/>
+  <rect width="1600" height="1040" rx="48" fill="url(#grid)"/>
+  <circle cx="1260" cy="180" r="620" fill="url(#glow)"/>
+  <circle cx="300" cy="880" r="560" fill="url(#glow2)"/>
+
+  <g transform="translate(88 88)" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect width="182" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="22" y="25" fill="#C7D2EA" font-size="14" font-weight="650" letter-spacing="1.4">THEME STUDIO</text>
+    <text x="0" y="128" fill="#FFFFFF" font-size="64" font-weight="750" letter-spacing="-2.4">A theme for every mood.</text>
+    <text x="0" y="176" fill="#AAB6D0" font-size="23">Six solid presets, six gradient presets, and every color is yours to fine-tune.</text>
+  </g>
+
+  <g transform="translate(88 232)" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect width="148" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <text x="20" y="24" fill="#DCE5F8" font-size="14" font-weight="600">6 solid</text>
+    <rect x="160" width="174" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <text x="180" y="24" fill="#DCE5F8" font-size="14" font-weight="600">6 gradient</text>
+    <text x="360" y="24" fill="#75829E" font-size="14">12 presets total · every one is customizable</text>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <g transform="translate(88 292)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#1E2A45"/>
+      <rect x="24" y="24" width="376" height="92" rx="24" fill="url(#violet)"/>
+      <text x="24" y="154" fill="#F4F7FF" font-size="27" font-weight="700">Violet</text>
+      <text x="24" y="182" fill="#8390AC" font-size="15" font-weight="600" letter-spacing="1.1">SOLID · #7C4DFF</text>
+      <circle cx="34" cy="224" r="17" fill="#7C4DFF"/>
+      <circle cx="76" cy="224" r="17" fill="#1B2440"/>
+      <circle cx="118" cy="224" r="17" fill="#F4F7FF"/>
+      <text x="400" y="230" text-anchor="end" fill="#5E6B87" font-size="14">Preview</text>
+    </g>
+
+    <g transform="translate(588 292)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#1E2A45"/>
+      <rect x="24" y="24" width="376" height="92" rx="24" fill="url(#emerald)"/>
+      <text x="24" y="154" fill="#F4F7FF" font-size="27" font-weight="700">Emerald</text>
+      <text x="24" y="182" fill="#8390AC" font-size="15" font-weight="600" letter-spacing="1.1">SOLID · #0E9F6E</text>
+      <circle cx="34" cy="224" r="17" fill="#0E9F6E"/>
+      <circle cx="76" cy="224" r="17" fill="#1B2440"/>
+      <circle cx="118" cy="224" r="17" fill="#F4F7FF"/>
+      <text x="400" y="230" text-anchor="end" fill="#5E6B87" font-size="14">Preview</text>
+    </g>
+
+    <g transform="translate(1088 292)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#1E2A45"/>
+      <rect x="24" y="24" width="376" height="92" rx="24" fill="url(#rose)"/>
+      <text x="24" y="154" fill="#F4F7FF" font-size="27" font-weight="700">Rose</text>
+      <text x="24" y="182" fill="#8390AC" font-size="15" font-weight="600" letter-spacing="1.1">SOLID · #E11D48</text>
+      <circle cx="34" cy="224" r="17" fill="#E11D48"/>
+      <circle cx="76" cy="224" r="17" fill="#1B2440"/>
+      <circle cx="118" cy="224" r="17" fill="#F4F7FF"/>
+      <text x="400" y="230" text-anchor="end" fill="#5E6B87" font-size="14">Preview</text>
+    </g>
+
+    <g transform="translate(88 632)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#2A315A"/>
+      <rect x="24" y="24" width="376" height="92" rx="24" fill="url(#aurora)"/>
+      <text x="24" y="154" fill="#F4F7FF" font-size="27" font-weight="700">Aurora</text>
+      <text x="24" y="182" fill="#8390AC" font-size="15" font-weight="600" letter-spacing="1.1">GRADIENT · VIOLET → CYAN</text>
+      <circle cx="34" cy="224" r="17" fill="#7C3AED"/>
+      <circle cx="76" cy="224" r="17" fill="#4F46E5"/>
+      <circle cx="118" cy="224" r="17" fill="#22D3EE"/>
+      <text x="400" y="230" text-anchor="end" fill="#5E6B87" font-size="14">Preview</text>
+    </g>
+
+    <g transform="translate(588 632)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#3A2A3A"/>
+      <rect x="24" y="24" width="376" height="92" rx="24" fill="url(#sunset)"/>
+      <text x="24" y="154" fill="#F4F7FF" font-size="27" font-weight="700">Sunset</text>
+      <text x="24" y="182" fill="#8390AC" font-size="15" font-weight="600" letter-spacing="1.1">GRADIENT · ORANGE → PINK</text>
+      <circle cx="34" cy="224" r="17" fill="#F97316"/>
+      <circle cx="76" cy="224" r="17" fill="#DB2777"/>
+      <circle cx="118" cy="224" r="17" fill="#FDE68A"/>
+      <text x="400" y="230" text-anchor="end" fill="#5E6B87" font-size="14">Preview</text>
+    </g>
+
+    <g transform="translate(1088 632)">
+      <rect width="424" height="292" rx="34" fill="#0C1324" stroke="#1E3345"/>
+      <rect x="24" y="24" width="376" height="92" rx="24" fill="url(#ocean)"/>
+      <text x="24" y="154" fill="#F4F7FF" font-size="27" font-weight="700">Ocean</text>
+      <text x="24" y="182" fill="#8390AC" font-size="15" font-weight="600" letter-spacing="1.1">GRADIENT · BLUE → TEAL</text>
+      <circle cx="34" cy="224" r="17" fill="#0EA5E9"/>
+      <circle cx="76" cy="224" r="17" fill="#14B8A6"/>
+      <circle cx="118" cy="224" r="17" fill="#A7F3D0"/>
+      <text x="400" y="230" text-anchor="end" fill="#5E6B87" font-size="14">Preview</text>
+    </g>
+  </g>
+
+  <g transform="translate(88 974)" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect width="1424" height="1" fill="#FFFFFF" fill-opacity="0.08"/>
+    <text x="0" y="44" fill="#75829E" font-size="16">Accent, background, surface, text, gradient start/end, direction, pure black, and corner style are all editable.</text>
+  </g>
+</svg>

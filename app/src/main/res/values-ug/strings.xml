@@ -4193,9 +4193,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">سىگنال قۇلۇپىنى ئېچىڭ</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">سىگنالنىڭ قۇلۇپىنى ئېچىش ئۈچۈن ئاندىرويىد ئۈسكۈنىسىنىڭ قۇلۇپ تەڭشىكىنى ئىشلىتىڭ.</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">ئېكران قۇلۇپى ئېچىلدى ، سىگنال ئپى ئۈسكۈنىڭىزنىڭ قۇلۇپ تەڭشىكى بىلەن بىخەتەرلەشتۈرۈلدى. سىگنال قۇلۇپىنى ئېچىش ئادەتتە تېلېفونىڭىزنىڭ قۇلۇپلىنى ئاچقانغا ئوخشاش ، بۇ چىراي تونۇتۇش، بارماق ئىزى ، PIN نومۇرى ، پارول ياكى ئەندىزە بىلەن قۇلۇپنى ئاچقانغا ئوخشاش.</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">ياردەم خادىمى بىلەن ئالاقىلىشىش</string>
@@ -6846,11 +6846,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"زاپاسلانمىنى ئەسلىگە كەلتۈرۈش ئۈچۈن، Signal نى قايتا قاچىلاڭ. ئاندىن ئەپنى ئېچىپ «زاپاسلانمىنى ئەسلىگە كەلتۈرۈش» نى چېكىڭ، ئاندىن زاپاسلانما ھۆججىتىنى كۆرسىتىپ بېرىڭ."</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">سىزدىكى «Signal ساقلاش بوشلۇقىنى ئەلالاشتۇرۇش» ئىقتىدار ئوچۇق. ئەگەر ئۈسكۈنىدە زاپاسلاشتا ھەممە مېدىيانىڭ ئۆز ئچىگە ئېلىنىشىنى ئۈمىد قىلسىڭىز، تەڭشەكنى تاقىۋېتىڭ.</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">تەڭشەكنى كۆرۈش</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">تاقىۋەتمەي تۇرۇپ داۋاملاشتۇرۇش</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

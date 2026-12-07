@@ -168,7 +168,7 @@ object IssueReporter {
     }
 
     val notification: Notification = NotificationCompat.Builder(context, NotificationChannels.getInstance().INTERNAL_ISSUES)
-      .setSmallIcon(R.drawable.ic_notification)
+      .setSmallIcon(R.drawable.ic_notification_ryft)
       .setContentTitle("[Internal-only] Issue detected")
       .setContentText("$name (${priority.label}). Please tap to get a debug log.")
       .setContentIntent(PendingIntent.getActivity(context, 0, Intent(context, SubmitDebugLogActivity::class.java), PendingIntentFlags.mutable()))

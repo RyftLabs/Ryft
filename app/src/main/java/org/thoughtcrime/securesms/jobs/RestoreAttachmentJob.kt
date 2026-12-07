@@ -547,7 +547,7 @@ class RestoreAttachmentJob private constructor(
     }
 
     val notification: Notification = NotificationCompat.Builder(context, NotificationChannels.getInstance().FAILURES)
-      .setSmallIcon(R.drawable.ic_notification)
+      .setSmallIcon(R.drawable.ic_notification_ryft)
       .setContentTitle("[Internal-only] Failed to restore attachment from Archive CDN!")
       .setContentText("Tap to send a debug log")
       .setContentIntent(PendingIntent.getActivity(context, 0, Intent(context, SubmitDebugLogActivity::class.java), PendingIntentFlags.mutable()))
@@ -567,7 +567,7 @@ class RestoreAttachmentJob private constructor(
     }
 
     val notification: Notification = NotificationCompat.Builder(context, NotificationChannels.getInstance().FAILURES)
-      .setSmallIcon(R.drawable.ic_notification)
+      .setSmallIcon(R.drawable.ic_notification_ryft)
       .setContentTitle("[Internal-only] Completely failed to restore attachment!")
       .setContentText("Tap to send a debug log")
       .setContentIntent(PendingIntent.getActivity(context, 0, Intent(context, SubmitDebugLogActivity::class.java), PendingIntentFlags.mutable()))

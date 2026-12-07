@@ -1118,11 +1118,11 @@
     <string name="preferences_storage__delete_all_now">Eliminar tudo agora</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">A otimização do armazenamento só pode ser usada com a categoria paga das cópias de segurança protegidas do Signal. A sua subscrição das cópias de segurança está a ser processada e ainda não está ativa. Tente novamente mais tarde.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Os ficheiros multimédia serão removidos da sua cópia de segurança no dispositivo</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Ativar a definição \"Otimizar armazenamento do Signal\" irá carregar os ficheiros multimédia antigos do seu dispositivo. Pode transferi-los novamente a qualquer altura. Também irá remover ficheiros multimédia antigos da sua cópia de segurança no dispositivo.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">Ativar</string>
 
     <!-- MutedNotificationsScreen -->

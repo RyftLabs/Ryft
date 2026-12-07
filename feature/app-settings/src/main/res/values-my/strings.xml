@@ -1113,11 +1113,11 @@
     <string name="preferences_storage__delete_all_now">အားလုံးကို ယခု ဖျက်ရန်</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">သိုလှောင်မှု အကောင်းဆုံးချိန်ညှိခြင်းကို Signal လုံခြုံရေးဘက်ခ်အပ်၏ အခပေးပလန်ဖြင့်သာ အသုံးပြုနိုင်သည်။ သင်၏ ပုံမှန်လှူဒါန်းမှုသည် လုပ်ဆောင်ဆဲဖြစ်ပြီး အသက်မဝင်သေးပါ။ နောက်မှ ထပ်ကြိုးစားကြည့်ပါ။</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">မီဒီယာဖိုင်များကို သင့်စက်ပေါ်ရှိ ဘက်ခ်အပ်မှ ဖယ်ရှားပါမည်</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">\"Signal သိုလှောင်မှု အကောင်းဆုံးချိန်ညှိရန်” ကို ဖွင့်ပါက သင့်စက်ပေါ်ရှိ မီဒီယာအဟောင်းများကို Offload လုပ်သွားပါမည်။ ၎င်းကို အချိန်မရွေး ပြန်လည် ဒေါင်းလုဒ်လုပ်နိုင်ပါသည်။ ၎င်းသည် သင့်စက်ပေါ်ရှိ ဘက်ခ်အပ်မှ မီဒီယာအဟောင်းများကိုလည်း ဖယ်ရှားပါမည်။</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">ဖွင့်ရန်</string>
 
     <!-- MutedNotificationsScreen -->

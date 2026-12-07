@@ -310,7 +310,7 @@ private fun CaveatWarning(onClick: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 private fun presetLabel(preset: AppIconPreset): String {
   if (preset.labelResId == null && LocalInspectionMode.current) {
-    return "Signal"
+    return "Ryft"
   }
 
   return stringResource(preset.labelResId ?: LocalContext.current.applicationInfo.labelRes)

@@ -1113,11 +1113,11 @@
     <string name="preferences_storage__delete_all_now">Xóa tất cả</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Tối ưu hóa lưu trữ là tính năng của gói trả phí Sao lưu bảo mật Signal. Gói đăng ký sao lưu của bạn vẫn đang được xử lý và hiện chưa sẵn sàng. Vui lòng thử lại sau.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Tập tin đa phương tiện sẽ bị xóa khỏi bản sao lưu trên thiết bị của bạn</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Việc bật tùy chọn \"Tối ưu hóa dung lượng của Signal\" sẽ giúp gỡ các tập tin đa phương tiện cũ khỏi thiết bị của bạn. Bạn có thể tải xuống lại bất cứ lúc nào. Tùy chọn này cũng sẽ xóa các tập tin đa phương tiện cũ khỏi bản sao lưu trên thiết bị của bạn.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">Bật</string>
 
     <!-- MutedNotificationsScreen -->

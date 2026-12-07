@@ -73,7 +73,7 @@ class NewLinkedDeviceNotificationJob private constructor(
     if (NotificationChannels.getInstance().areNotificationsEnabled()) {
       val pendingIntent = PendingIntent.getActivity(context, 0, AppSettingsActivity.linkedDevices(context), cancelCurrent())
       val builder = NotificationCompat.Builder(context, NotificationChannels.getInstance().NEW_LINKED_DEVICE)
-        .setSmallIcon(R.drawable.ic_notification)
+        .setSmallIcon(R.drawable.ic_notification_ryft)
         .setContentTitle(context.getString(R.string.NewLinkedDeviceNotification__you_linked_new_device))
         .setContentText(context.getString(R.string.NewLinkedDeviceNotification__a_new_device_was_linked, DateUtils.getDateTimeString(context, Locale.getDefault(), data.deviceCreatedAt)))
         .setContentIntent(pendingIntent)

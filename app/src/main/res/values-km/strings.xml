@@ -4193,9 +4193,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">ដោះសោ Signal</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">ប្រើការកំណត់ចាក់សោឧបករណ៍ Android របស់អ្នកដើម្បីដោះសោ Signal។</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">ការចាក់សោអេក្រង់ត្រូវបានបើក ហើយ Signal ត្រូវបានធានាសុវត្ថិភាពដោយការកំណត់ចាក់សោឧបករណ៍របស់អ្នក។ ដោះសោ Signal តាមធម្មតា តាមវិធីដូចគ្នានឹងពេលដែលអ្នកដោះសោទូរសព្ទរបស់អ្នក ពោលគឺអាចជាការដោះសោមុខ ដោះសោតាមស្នាមម្រាមដៃ លេខកូដសម្ងាត់ ពាក្យសម្ងាត់ ឬលំនាំគំនូស។</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">ទាក់ទងផ្នែកជំនួយ</string>
@@ -6846,11 +6846,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"ដើម្បីស្ដារការបម្រុងទុក សូមដំឡើងច្បាប់ចម្លងថ្មីរបស់ Signal។ បើកកម្មវិធី ហើយចុច \"ស្តារការបម្រុងទុក\" បន្ទាប់មករកថតឯកសារបម្រុងទុក។"</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">អ្នកបានបើក \"បង្កើនប្រសិទ្ធភាពទំហំផ្ទុកនៅលើ Signal\"។ ប្រសិនបើអ្នកចង់រួមបញ្ចូលមេឌៀទាំងអស់នៅក្នុងការបម្រុងទុកនៅលើឧបករណ៍របស់អ្នក សូមបិទការកំណត់។</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">មើលការកំណត់</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">បន្តដោយមិនបិទទេ</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

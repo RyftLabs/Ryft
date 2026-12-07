@@ -27,6 +27,7 @@ import org.thoughtcrime.securesms.blocked.BlockedUsersActivity
 import org.thoughtcrime.securesms.components.enableSettingsEdgeToEdge
 import org.thoughtcrime.securesms.components.settings.app.account.registerAccountRoutes
 import org.thoughtcrime.securesms.components.settings.app.appearance.registerAppearanceRoutes
+import org.thoughtcrime.securesms.components.settings.app.appearance.theme.registerRyftThemeRoutes
 import org.thoughtcrime.securesms.components.settings.app.backups.registerBackupsRoutes
 import org.thoughtcrime.securesms.components.settings.app.changenumber.registerChangeNumberRoutes
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.registerChatFoldersRoutes
@@ -99,6 +100,7 @@ class AppSettingsNavigationActivity : PassphraseRequiredActivity(), GooglePayCom
             detailEntries = {
               registerAccountRoutes(router::onEvent)
               registerAppearanceRoutes(router::onEvent)
+              registerRyftThemeRoutes(router::onEvent)
               registerChatsRoutes(router::onEvent)
               registerChatFoldersRoutes(router::onEvent)
               registerDonationsRoutes(router::onEvent)

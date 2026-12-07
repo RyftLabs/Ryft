@@ -1118,11 +1118,11 @@
     <string name="preferences_storage__delete_all_now">Ezabatu dena orain</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Biltegia optimizatzeko aukera erabiltzeko, Signal-en babeskopia seguruen ordainpeko harpidetza-mailaren batean egon behar duzu. Babeskopien harpidetza prozesatzen ari da, eta baliteke oraindik aktibo ez egotea. Saiatu berriro geroago.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Multimedia-edukia kendu egingo da gailuko babeskopiatik</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">\"Optimizatu Signal-en biltegia\" aktibatzen baduzu, multimedia-eduki zaharra gailutik kenduko da. Nahi duzunean deskargatu ahalko duzu berriro. Halaber, multimedia-eduki zaharra gailuko babeskopiatik kenduko da.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">Aktibatu</string>
 
     <!-- MutedNotificationsScreen -->

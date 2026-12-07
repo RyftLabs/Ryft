@@ -150,10 +150,11 @@ private fun LegalNotice() {
   ) {
     TextAndLabel(
       label = listOf(
+        stringResource(R.string.HelpSettingsFragment__unofficial_notice),
         stringResource(R.string.HelpFragment__copyright_signal_messenger),
         stringResource(R.string.HelpFragment__licenced_under_the_agplv3),
         stringResource(R.string.HelpSettingsFragment__signal_is_a_501c3)
-      ).joinToString("\n")
+      ).joinToString("\n\n")
     )
   }
 }

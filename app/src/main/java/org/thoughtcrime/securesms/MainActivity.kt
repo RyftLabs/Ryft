@@ -445,7 +445,7 @@ class MainActivity :
         val navBarColor = when {
           isSplitPane -> SignalTheme.colors.colorSurface1.toArgb()
           isConversationFullscreen -> Color.Transparent.toArgb()
-          else -> ContextCompat.getColor(context, CoreUiR.color.signal_colorSurface2)
+          else -> SignalTheme.colors.colorSurface2.toArgb()
         }
 
         LaunchedEffect(isDarkTheme, navBarColor) {

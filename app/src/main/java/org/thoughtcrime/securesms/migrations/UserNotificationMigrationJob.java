@@ -114,7 +114,7 @@ public class UserNotificationMigrationJob extends MigrationJob {
                                                           .getPendingIntent(0, 0);
 
     Notification notification = new NotificationCompat.Builder(context, NotificationChannels.getInstance().getMessagesChannel())
-                                                      .setSmallIcon(R.drawable.ic_notification)
+                                                      .setSmallIcon(R.drawable.ic_notification_ryft)
                                                       .setContentText(message)
                                                       .setContentIntent(pendingIntent)
                                                       .build();

@@ -77,6 +77,7 @@ import org.signal.core.ui.compose.TextFields
 import org.signal.core.ui.compose.Tooltips
 import org.signal.core.ui.compose.circularReveal
 import org.signal.core.ui.compose.statusBarsCompat
+import org.signal.core.ui.compose.theme.RyftTheme
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.avatar.AvatarImage
 import org.thoughtcrime.securesms.calls.log.CallLogFilter
@@ -355,9 +356,12 @@ private fun ArchiveToolbar(
   state: MainToolbarState,
   callback: MainToolbarCallback
 ) {
+  val gradient = RyftTheme.appBarBrush()
+
   TopAppBar(
+    modifier = if (gradient != null) Modifier.background(gradient) else Modifier,
     colors = TopAppBarDefaults.topAppBarColors(
-      containerColor = state.toolbarColor ?: MaterialTheme.colorScheme.surface
+      containerColor = if (gradient != null) Color.Transparent else state.toolbarColor ?: MaterialTheme.colorScheme.surface
     ),
     navigationIcon = {
       IconButtons.IconButton(onClick = {
@@ -383,9 +387,12 @@ private fun PrimaryToolbar(
   enabled: Boolean = true,
   onSearchButtonPositioned: (Float) -> Unit
 ) {
+  val gradient = RyftTheme.appBarBrush()
+
   TopAppBar(
+    modifier = if (gradient != null) Modifier.background(gradient) else Modifier,
     colors = TopAppBarDefaults.topAppBarColors(
-      containerColor = state.toolbarColor ?: MaterialTheme.colorScheme.surface
+      containerColor = if (gradient != null) Color.Transparent else state.toolbarColor ?: MaterialTheme.colorScheme.surface
     ),
     navigationIcon = {
       val contentDescription = stringResource(R.string.conversation_list_settings_shortcut)

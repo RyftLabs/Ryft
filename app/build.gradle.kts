@@ -264,7 +264,7 @@ android {
     targetSdk = libs.versions.targetSdk.get().toInt()
 
     vectorDrawables.useSupportLibrary = true
-    project.ext.set("archivesBaseName", "Signal")
+    project.ext.set("archivesBaseName", "Ryft")
 
     manifestPlaceholders["mapsKey"] = "AIzaSyCSx9xea86GwDKGznCAULE9Y5a8b-TfN9U"
 
@@ -346,6 +346,10 @@ android {
     getByName("debug") {
       if (debugKeystorePropertiesProvider.orNull != null) {
         signingConfig = signingConfigs["debug"]
+      }
+      if (!isInstrumentationTestRun) {
+        // Ryft debug builds use their own ID so they can be installed alongside official Signal.
+        applicationIdSuffix = ".ryft"
       }
       isDefault = true
       isMinifyEnabled = false

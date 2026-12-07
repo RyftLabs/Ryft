@@ -2,7 +2,9 @@ package org.signal.core.ui.compose.theme
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -10,6 +12,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -221,20 +224,124 @@ private val darkSnackbarColors = SnackbarColors(
   dismissActionContentColor = darkColorScheme.onSurfaceVariant
 )
 
+/**
+ * Turns a user's accent, background, surface, and text choices into a complete Material color scheme. The built-in
+ * scheme supplies everything the user didn't customize, and containers are derived from the chosen colors so that
+ * dialogs, cards, and secondary buttons stay visually related to the accent rather than reverting to Signal's blue.
+ */
+private fun RyftThemeStyle.mergeWith(base: ColorScheme, isDark: Boolean): ColorScheme {
+  val accent = accent ?: base.primary
+  val backgroundColor = if (isDark && pureBlack) Color.Black else background ?: base.background
+  val surfaceColor = if (isDark && pureBlack) Color(0xFF0B0B0D) else surface ?: base.surface
+
+  // Derive text from whichever background the user actually chose. Otherwise a light background in dark mode would
+  // keep the dark scheme's light text and become unreadable. An explicit text override is always respected.
+  val onBackground = text ?: RyftContrast.bestTextOn(backgroundColor)
+  val onSurface = text ?: RyftContrast.bestTextOn(surfaceColor)
+
+  val onAccent = RyftContrast.bestTextOn(accent)
+  val primaryContainer = lerp(accent, surfaceColor, if (isDark) 0.72f else 0.84f)
+  val onPrimaryContainer = RyftContrast.bestTextOn(primaryContainer)
+  val secondary = lerp(accent, onSurface, 0.35f)
+  val onSecondary = RyftContrast.bestTextOn(secondary)
+  val secondaryContainer = lerp(accent, surfaceColor, if (isDark) 0.78f else 0.88f)
+  val onSecondaryContainer = RyftContrast.bestTextOn(secondaryContainer)
+  val tertiary = lerp(accent, if (isDark) Color.White else Color.Black, 0.18f)
+  val onTertiary = RyftContrast.bestTextOn(tertiary)
+  val tertiaryContainer = lerp(tertiary, surfaceColor, if (isDark) 0.78f else 0.86f)
+  val onTertiaryContainer = RyftContrast.bestTextOn(tertiaryContainer)
+  val surfaceVariant = lerp(surfaceColor, onSurface, if (isDark) 0.14f else 0.08f)
+  val onSurfaceVariant = RyftContrast.mutedOn(surfaceVariant, RyftContrast.bestTextOn(surfaceVariant))
+  val containerLowest = lerp(surfaceColor, onSurface, if (isDark) 0.02f else 0.015f)
+  val containerLow = lerp(surfaceColor, onSurface, if (isDark) 0.05f else 0.035f)
+  val container = lerp(surfaceColor, onSurface, if (isDark) 0.07f else 0.05f)
+  val containerHigh = lerp(surfaceColor, onSurface, if (isDark) 0.10f else 0.075f)
+  val containerHighest = lerp(surfaceColor, onSurface, if (isDark) 0.14f else 0.10f)
+
+  return base.copy(
+    primary = accent,
+    onPrimary = onAccent,
+    primaryContainer = primaryContainer,
+    onPrimaryContainer = onPrimaryContainer,
+    inversePrimary = lerp(accent, surfaceColor, 0.35f),
+    secondary = secondary,
+    onSecondary = onSecondary,
+    secondaryContainer = secondaryContainer,
+    onSecondaryContainer = onSecondaryContainer,
+    tertiary = tertiary,
+    onTertiary = onTertiary,
+    tertiaryContainer = tertiaryContainer,
+    onTertiaryContainer = onTertiaryContainer,
+    background = backgroundColor,
+    onBackground = onBackground,
+    surface = surfaceColor,
+    onSurface = onSurface,
+    surfaceVariant = surfaceVariant,
+    onSurfaceVariant = onSurfaceVariant,
+    surfaceTint = accent,
+    inverseSurface = onSurface,
+    inverseOnSurface = surfaceColor,
+    surfaceBright = lerp(surfaceColor, Color.White, if (isDark) 0.12f else 0.18f),
+    surfaceDim = lerp(surfaceColor, Color.Black, if (isDark) 0.18f else 0.10f),
+    surfaceContainer = container,
+    surfaceContainerHigh = containerHigh,
+    surfaceContainerHighest = containerHighest,
+    surfaceContainerLow = containerLow,
+    surfaceContainerLowest = containerLowest,
+    outline = lerp(onSurface, surfaceColor, 0.55f),
+    outlineVariant = lerp(onSurface, surfaceColor, 0.80f),
+    primaryFixed = accent,
+    primaryFixedDim = lerp(accent, surfaceColor, 0.25f),
+    onPrimaryFixed = onAccent,
+    onPrimaryFixedVariant = lerp(accent, onAccent, 0.20f),
+    secondaryFixed = secondary,
+    secondaryFixedDim = lerp(secondary, surfaceColor, 0.25f),
+    onSecondaryFixed = onSecondary,
+    onSecondaryFixedVariant = lerp(secondary, onSecondary, 0.20f),
+    tertiaryFixed = tertiary,
+    tertiaryFixedDim = lerp(tertiary, surfaceColor, 0.25f),
+    onTertiaryFixed = onTertiary,
+    onTertiaryFixedVariant = lerp(tertiary, onTertiary, 0.20f)
+  )
+}
+
+/**
+ * The extended colors include several surface steps that the extended UI uses directly, so they have to follow a custom
+ * background rather than staying at the built-in values.
+ */
+private fun RyftThemeStyle.mergeExtended(base: ExtendedColors, scheme: ColorScheme, isDark: Boolean): ExtendedColors {
+  val surface = scheme.surface
+
+  return base.copy(
+    colorSurface1 = scheme.surfaceContainerLow,
+    colorSurface2 = lerp(surface, scheme.onSurface, if (isDark) 0.06f else 0.04f),
+    colorSurface3 = lerp(surface, scheme.onSurface, if (isDark) 0.09f else 0.06f),
+    colorSurface4 = lerp(surface, scheme.onSurface, if (isDark) 0.12f else 0.08f),
+    colorSurface5 = lerp(surface, scheme.onSurface, if (isDark) 0.15f else 0.1f),
+    colorSecondaryContainer1 = lerp(scheme.primary, surface, if (isDark) 0.72f else 0.86f)
+  )
+}
+
 @Composable
 fun SignalTheme(
   isDarkMode: Boolean = LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES,
   incognitoKeyboardEnabled: Boolean = CoreUiDependencies.isIncognitoKeyboardEnabled,
   content: @Composable () -> Unit
 ) {
-  val extendedColors = if (isDarkMode) darkExtendedColors else lightExtendedColors
+  val ryftTheme = RyftTheme.current
+  val baseColorScheme = if (isDarkMode) darkColorScheme else lightColorScheme
+  val colorScheme = ryftTheme?.mergeWith(baseColorScheme, isDarkMode) ?: baseColorScheme
+  val baseExtendedColors = if (isDarkMode) darkExtendedColors else lightExtendedColors
+  val extendedColors = ryftTheme?.mergeExtended(baseExtendedColors, colorScheme, isDarkMode) ?: baseExtendedColors
   val snackbarColors = if (isDarkMode) darkSnackbarColors else lightSnackbarColors
+  val shapes = RyftTheme.shapesOrNull() ?: Shapes()
 
   ProvideIncognitoKeyboard(enabled = incognitoKeyboardEnabled) {
     CompositionLocalProvider(LocalExtendedColors provides extendedColors, LocalSnackbarColors provides snackbarColors) {
       MaterialTheme(
-        colorScheme = if (isDarkMode) darkColorScheme else lightColorScheme,
+        colorScheme = colorScheme,
         typography = typography,
+        shapes = shapes,
         content = content
       )
     }

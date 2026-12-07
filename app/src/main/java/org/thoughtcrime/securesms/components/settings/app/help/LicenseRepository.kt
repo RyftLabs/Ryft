@@ -21,7 +21,10 @@ object LicenseRepository {
 
     context.resources.openRawResource(R.raw.third_party_licenses).readToLines() +
       context.assets.open("acknowledgments/libsignal.md").readToLines() +
-      context.assets.open("acknowledgments/ringrtc.md").readToLines()
+      context.assets.open("acknowledgments/ringrtc.md").readToLines() +
+      context.assets.open("acknowledgments/ryft-license.md").readToLines() +
+      context.assets.open("acknowledgments/ryft-notice.md").readToLines() +
+      context.assets.open("acknowledgments/ryft-legal.md").readToLines()
   }
 
   private fun InputStream.readToLines(): List<String> {

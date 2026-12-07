@@ -34,3 +34,7 @@ kls_database.db
 .kotlin
 lefthook-local.yml
 sample-videos/
+
+# Local installable APKs (GitHub rejects files over 100 MB)
+/apks/*.apk
+/artifacts/

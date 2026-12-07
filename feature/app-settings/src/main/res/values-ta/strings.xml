@@ -1118,11 +1118,11 @@
     <string name="preferences_storage__delete_all_now">அனைத்தையும் இப்போது நீக்கு</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">சிக்லின் பாதுகாப்பான காப்புப் பிரதிகளின் கட்டண அடுக்குடன் மட்டுமே சேமிப்பக உகந்ததாக்கலைப் பயன்படுத்த முடியும். உங்கள் காப்புப் பிரதி சந்தா இன்னும் செயலாக்கத்தில் உள்ளது ஆனால் இன்னும் செயல்படத் தொடங்கவில்லை. பின்னர் மீண்டும் முயலவும்.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">சாதனத்திலுள்ள காப்புப்பிரதியிலிருந்து ஊடகம் அகற்றப்படும்</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">\"சிக்னல் சேமிப்பகத்தை மேம்படுத்து\" என்ற அம்சத்தை ஆன் செய்வது உங்கள் சாதனத்திலிருந்து பழைய ஊடகத்தை அகற்றும். நீங்கள் எப்போது வேண்டுமானாலும் அதை மீண்டும் பதிவிறக்கலாம். இது சாதனத்திலுள்ள காப்புப்பிரதியிலிருந்தும் பழைய ஊடகத்தை அகற்றும்.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">இயக்கு</string>
 
     <!-- MutedNotificationsScreen -->

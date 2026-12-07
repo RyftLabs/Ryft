@@ -68,6 +68,7 @@ object AppSettingsTestTags {
   const val ROW_LINKED_DEVICES = "row-linked-devices"
   const val ROW_DONATE = "row-donate"
   const val ROW_APPEARANCE = "row-appearance"
+  const val ROW_THEME = "row-theme"
   const val ROW_CHATS = "row-chats"
   const val ROW_STORIES = "row-stories"
   const val ROW_NOTIFICATIONS = "row-notifications"
@@ -224,6 +225,17 @@ fun AppSettingsScreen(
             modifier = Modifier
               .selectionHighlight(selectedRoute is AppSettingsRoute.AppearanceRoute)
               .testTag(AppSettingsTestTags.ROW_APPEARANCE)
+          )
+        }
+
+        item {
+          Rows.TextRow(
+            text = stringResource(R.string.RyftTheme__title),
+            icon = SignalIcons.Color.painter,
+            onClick = { onEvent(AppSettingsEvent.ThemeClicked) },
+            modifier = Modifier
+              .selectionHighlight(selectedRoute == AppSettingsRoute.Theme)
+              .testTag(AppSettingsTestTags.ROW_THEME)
           )
         }
 

@@ -49,6 +49,17 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     const val THREAD_TRIM_ENABLED = "pref_trim_threads"
 
     const val THEME = "settings.theme"
+    const val RYFT_THEME_PRESET = "settings.ryft.theme.preset"
+    const val RYFT_THEME_ACCENT = "settings.ryft.theme.accent"
+    const val RYFT_THEME_BACKGROUND = "settings.ryft.theme.background"
+    const val RYFT_THEME_SURFACE = "settings.ryft.theme.surface"
+    const val RYFT_THEME_TEXT = "settings.ryft.theme.text"
+    const val RYFT_THEME_GRADIENT_START = "settings.ryft.theme.gradient.start"
+    const val RYFT_THEME_GRADIENT_END = "settings.ryft.theme.gradient.end"
+    const val RYFT_THEME_GRADIENT_HEADER = "settings.ryft.theme.gradient.header"
+    const val RYFT_THEME_GRADIENT_ANGLE = "settings.ryft.theme.gradient.angle"
+    const val RYFT_THEME_PURE_BLACK = "settings.ryft.theme.pure.black"
+    const val RYFT_THEME_CORNERS = "settings.ryft.theme.corners"
     const val MESSAGE_FONT_SIZE = "settings.message.font.size"
     const val PREFER_SYSTEM_EMOJI = "settings.use.system.emoji"
     const val ENTER_KEY_SENDS = "settings.enter.key.sends"
@@ -148,6 +159,17 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
       THREAD_TRIM_LENGTH,
       THREAD_TRIM_ENABLED,
       THEME,
+      RYFT_THEME_PRESET,
+      RYFT_THEME_ACCENT,
+      RYFT_THEME_BACKGROUND,
+      RYFT_THEME_SURFACE,
+      RYFT_THEME_TEXT,
+      RYFT_THEME_GRADIENT_START,
+      RYFT_THEME_GRADIENT_END,
+      RYFT_THEME_GRADIENT_HEADER,
+      RYFT_THEME_GRADIENT_ANGLE,
+      RYFT_THEME_PURE_BLACK,
+      RYFT_THEME_CORNERS,
       MESSAGE_FONT_SIZE,
       PREFER_SYSTEM_EMOJI,
       ENTER_KEY_SENDS,
@@ -244,6 +266,22 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
       putString(THEME, value.serialize())
       configurationSettingChanged.postValue(THEME)
     }
+
+  /** The ID of the selected Ryft theme preset. */
+  var ryftThemePreset: String by stringValue(RYFT_THEME_PRESET, "ryft_blue")
+
+  /** ARGB colors, or -1 when the user hasn't overridden that color. */
+  var ryftThemeAccent: Long by longValue(RYFT_THEME_ACCENT, -1L)
+  var ryftThemeBackground: Long by longValue(RYFT_THEME_BACKGROUND, -1L)
+  var ryftThemeSurface: Long by longValue(RYFT_THEME_SURFACE, -1L)
+  var ryftThemeText: Long by longValue(RYFT_THEME_TEXT, -1L)
+  var ryftThemeGradientStart: Long by longValue(RYFT_THEME_GRADIENT_START, -1L)
+  var ryftThemeGradientEnd: Long by longValue(RYFT_THEME_GRADIENT_END, -1L)
+
+  var ryftThemeGradientHeader: Boolean by booleanValue(RYFT_THEME_GRADIENT_HEADER, false)
+  var ryftThemeGradientAngle: Int by integerValue(RYFT_THEME_GRADIENT_ANGLE, 135)
+  var ryftThemePureBlack: Boolean by booleanValue(RYFT_THEME_PURE_BLACK, false)
+  var ryftThemeCorners: String by stringValue(RYFT_THEME_CORNERS, "default")
 
   var messageFontSize: Int by integerValue(MESSAGE_FONT_SIZE, 16)
 

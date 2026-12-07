@@ -4315,9 +4315,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">Signal ان لاک کریں</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">Signal کو ان لاک کرنے کے لیے اپنی Android ڈیوائس کی لاک سیٹنگز استعمال کریں۔</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">اسکرین لاک آن ہے اور Signal آپ کی ڈیوائس کی لاک سیٹنگز کے ساتھ مکمل طور پر محفوظ ہے۔ Signal کو ویسے ہی ان لاک کریں جیسے آپ عمومی طور پر اپنے فون کو ان لاک کرتے ہیں، یہ فیس ان لاک، فنگر پرنٹ ان لاک، پِن، پاسورڈ یا پیٹرن کے ذریعے سے ہو سکتا ہے۔</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">سپورٹ سے رابطہ کریں</string>
@@ -7019,11 +7019,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"بیک اپ کو ری اسٹور کرنے کے لیے، Signal کی نئی کاپی انسٹال کریں۔ ایپ کھولیں اور بیک اپ ری اسٹور کریں پر ٹیپ کریں، اس کے بعد بیک اپ فائل تلاش کریں۔"</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">آپ کا \"Signal کی اسٹوریج بہتر بنائیں\" آن ہے۔ اگر آپ اپنے آن ڈیوائس بیک اپ میں تمام میڈیا شامل کرنا چاہتے ہیں، تو سیٹنگز کو آف کریں۔</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">سیٹنگز دیکھیں</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">آف کیے بغیر جاری رکھیں</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

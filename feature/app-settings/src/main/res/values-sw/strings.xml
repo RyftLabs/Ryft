@@ -1118,11 +1118,11 @@
     <string name="preferences_storage__delete_all_now">Futa zote sasa</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Uboreshaji wa hifadhi unaweza tu kutumika kwa kiwango cha kulipia cha Hifadhi Nakala ya Signal iliyo Salama. Usajili wako wa nakala ya hifadhi bado unachakata na haujaanza kutumika. Tafadhali jaribu tena baadae.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Picha na video zitaondolewa kwenye hifadhi ya nakala ya kwenye kifaa chako</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Ukiwasha kipengele cha \"Boresha hifadhi ya Signal\" utahamisha picha na video za zamani kutoka kwenye kifaa chako. Unaweza kupakua tena wakati wowote. Pia itatoa picha na video za zamani kutoka kwenye hifadhi ya nakala ya kwenye kifaa chako.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">Washa</string>
 
     <!-- MutedNotificationsScreen -->

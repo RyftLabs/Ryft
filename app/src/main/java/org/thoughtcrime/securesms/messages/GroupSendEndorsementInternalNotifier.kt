@@ -57,7 +57,7 @@ object GroupSendEndorsementInternalNotifier {
     }
 
     val notification: Notification = NotificationCompat.Builder(context, NotificationChannels.getInstance().FAILURES)
-      .setSmallIcon(R.drawable.ic_notification)
+      .setSmallIcon(R.drawable.ic_notification_ryft)
       .setContentTitle("[Internal-only] Group send failure (GSE)")
       .setContentText("Please tap to get a debug log")
       .setContentIntent(PendingIntent.getActivity(context, 0, Intent(context, SubmitDebugLogActivity::class.java), PendingIntentFlags.mutable()))
@@ -88,7 +88,7 @@ object GroupSendEndorsementInternalNotifier {
     }
 
     val notification: Notification = NotificationCompat.Builder(context, NotificationChannels.getInstance().FAILURES)
-      .setSmallIcon(R.drawable.ic_notification)
+      .setSmallIcon(R.drawable.ic_notification_ryft)
       .setContentTitle("[Internal-only] Missing recipient (GSE)")
       .setContentText("Please tap to get a debug log")
       .setContentIntent(PendingIntent.getActivity(context, 0, Intent(context, SubmitDebugLogActivity::class.java), PendingIntentFlags.mutable()))

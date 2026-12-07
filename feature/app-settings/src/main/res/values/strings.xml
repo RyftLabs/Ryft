@@ -25,7 +25,7 @@
     <!-- Option in settings that will take use to re-register if they are no longer registered -->
     <string name="preferences_account_reregister">Re-register account</string>
     <!-- Option in settings that will take user to our website or playstore to update their expired build -->
-    <string name="preferences_account_update_signal">Update Signal</string>
+    <string name="preferences_account_update_signal">Update Ryft</string>
     <!-- Option in settings shown when user is no longer registered or expired client that will WIPE ALL THEIR DATA -->
     <string name="preferences_account_delete_all_data">Delete all data</string>
     <!-- Title for confirmation dialog confirming user wants to delete all their data -->
@@ -536,7 +536,7 @@
     <!-- Text shown with toggle that when switched on will enable screen lock -->
     <string name="ScreenLockSettingsFragment__use_screen_lock">Use screen lock</string>
     <!-- Description of what screen locking will do and how notification content will not be shown when screen is locked -->
-    <string name="ScreenLockSettingsFragment__your_android_device">Your Android device lock settings will be required to unlock Signal when you leave or switch apps. When locked, notification previews will not show message content.</string>
+    <string name="ScreenLockSettingsFragment__your_android_device">Your Android device lock settings will be required to unlock Ryft when you leave or switch apps. When locked, notification previews will not show message content.</string>
     <!-- Title text explaining when users should start the screen lock -->
     <string name="ScreenLockSettingsFragment__start_screen_lock">Start screen lock</string>
     <!-- Option text explaining that screen lock should start after 1 minute of inactivity -->
@@ -548,14 +548,14 @@
     <!-- Option text explaining that screen lock should start at a custom time set by the user -->
     <string name="ScreenLockSettingsFragment__custom_time">Custom time</string>
     <!-- Title on biometrics prompt explaining that biometrics are needed to turn on screen lock -->
-    <string name="ScreenLockSettingsFragment__use_signal_screen_lock">Use Signal screen lock</string>
+    <string name="ScreenLockSettingsFragment__use_signal_screen_lock">Use Ryft screen lock</string>
     <!-- Title on biometrics prompt explaining that biometrics are needed to turn off screen lock -->
-    <string name="ScreenLockSettingsFragment__turn_off_signal_lock">Turn off Signal screen lock</string>
+    <string name="ScreenLockSettingsFragment__turn_off_signal_lock">Turn off Ryft screen lock</string>
 
     <!-- HelpSettingsFragment -->
     <string name="preferences__help">Help</string>
-    <string name="HelpSettingsFragment__support_center">Support center</string>
-    <string name="HelpSettingsFragment__contact_us">Contact us</string>
+    <string name="HelpSettingsFragment__support_center">Signal service help</string>
+    <string name="HelpSettingsFragment__contact_us">Contact Signal support</string>
     <string name="HelpSettingsFragment__version">Version</string>
     <!-- Displayed when copying help screen text to the clipboard -->
     <string name="HelpSettingsFragment__copied_to_clipboard">Copied to clipboard</string>
@@ -566,25 +566,42 @@
     <string name="HelpFragment__copyright_signal_messenger">Copyright Signal Messenger</string>
     <string name="HelpFragment__licenced_under_the_agplv3">Licensed under the GNU AGPLv3</string>
     <!-- Non-English translations should use "Signal is a nonprofit." instead, dropping the 501c3 reference. -->
+    <string name="HelpSettingsFragment__unofficial_notice">Ryft is an unofficial fork. Signal support cannot help with Ryft-specific issues.</string>
     <string name="HelpSettingsFragment__signal_is_a_501c3">Signal is a 501c3 nonprofit</string>
 
     <!-- AppIconTutorialScreen -->
     <!-- Visible warning label for the limitations of changing the app icon. -->
     <string name="preferences__app_icon_warning">App icons and names are visible on the home screen and app drawer.</string>
     <!-- Visible warning label explaining that changing the app icon and name does not affect notifications. -->
-    <string name="preferences__app_icon_notification_warning">Notifications will always display the default Signal icon and name.</string>
+    <string name="preferences__app_icon_notification_warning">Notifications will always display the default Ryft icon and name.</string>
     <!--Text description of a graphic illustrating the limitations of the app icon change. -->
     <string name="preferences__graphic_illustrating_where_the_replacement_app_icon_will_be_visible">Graphic illustrating where the replacement app icon will be visible.</string>
 
     <!-- AppIconSelectionScreen -->
-    <!-- Alternate label for the Signal Application in the device\'s home screen launcher, as in a weather/climate application. -->
+    <!-- Alternate label for the app in the device\'s home screen launcher, as in a weather/climate application. -->
     <string name="app_icon_label_weather">Weather</string>
-    <!-- Alternate label for the Signal Application in the device\'s home screen launcher, as in a note-taking application.-->
+    <!-- Alternate label for the app in the device\'s home screen launcher, as in a note-taking application.-->
     <string name="app_icon_label_notes">Notes</string>
-    <!-- Alternate label for the Signal Application in the device\'s home screen launcher, as in a news/journalism application. -->
+    <!-- Alternate label for the app in the device\'s home screen launcher, as in a news/journalism application. -->
     <string name="app_icon_label_news">News</string>
-    <!-- Alternate label for the Signal Application in the device\'s home screen launcher, as in waves of the ocean. -->
+    <!-- Alternate label for the app in the device\'s home screen launcher, as in waves of the ocean. -->
     <string name="app_icon_label_waves">Waves</string>
+    <!-- Launcher labels for the Ryft icon pack. -->
+    <string name="app_icon_label_classic">Ryft Classic</string>
+    <string name="app_icon_label_white">Frost</string>
+    <string name="app_icon_label_color">Spectrum</string>
+    <string name="app_icon_label_dark">Onyx</string>
+    <string name="app_icon_label_dark_variant">Ultraviolet</string>
+    <string name="app_icon_label_aurora">Aurora</string>
+    <string name="app_icon_label_sunset">Sunset</string>
+    <string name="app_icon_label_tide">Tide</string>
+    <string name="app_icon_label_ember">Ember</string>
+    <string name="app_icon_label_forest">Forest</string>
+    <string name="app_icon_label_mono">Mono</string>
+    <string name="app_icon_label_bubble">Bubble</string>
+    <string name="app_icon_label_neon">Neon</string>
+    <string name="app_icon_label_sand">Sand</string>
+    <string name="app_icon_label_cosmos">Cosmos</string>
     <!-- Approval for changing the app icon. -->
     <string name="preferences__app_icon_dialog_ok">OK</string>
     <!-- Cancelling the operation of changing the app icon. -->
@@ -592,9 +609,9 @@
     <!-- Title for the confirmation dialog of changing the app icon. -->
     <string name="preferences__app_icon_dialog_title">Change app icon and name to \"%1$s\"</string>
     <!-- Description for the confirmation dialog of changing the app icon. -->
-    <string name="preferences__app_icon_dialog_description">Signal will need to close to change the app icon and name. Notifications will always display the default Signal icon and name.</string>
+    <string name="preferences__app_icon_dialog_description">Ryft will need to close to change the app icon and name. Notifications will always display the default Ryft icon and name.</string>
     <!-- Visible warning label for the limitations of changing the app icon with learn more call to action. -->
-    <string name="preferences__app_icon_warning_learn_more">Select an app icon and name, which will be visible on your phone\'s home screen and app drawer. Notifications will always display the default Signal icon and name. Learn\u00A0more</string>
+    <string name="preferences__app_icon_warning_learn_more">Select an app icon and name, which will be visible on your phone\'s home screen and app drawer. Notifications will always display the default Ryft icon and name. Learn\u00A0more</string>
     <!--Call to action to get more information about the limitations of the change app icon functionality. -->
     <string name="preferences__app_icon_learn_more">Learn\u00A0more</string>
 
@@ -624,7 +641,7 @@
     <string name="ApplicationPreferenceActivity_you_havent_set_a_passphrase_yet">You haven\'t set a passphrase yet!</string>
     <string name="ApplicationPreferencesActivity_disable">Disable</string>
     <string name="ApplicationPreferencesActivity_disable_passphrase">Disable passphrase?</string>
-    <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">This will permanently unlock Signal and message notifications.</string>
+    <string name="ApplicationPreferencesActivity_this_will_permanently_unlock_signal_and_message_notifications">This will permanently unlock Ryft and message notifications.</string>
     <string name="PrivacySettingsFragment__app_security">App security</string>
     <!-- This refers to the multi-tasking overview (recent apps) from the Android operating system.-->
     <string name="PrivacySettingsFragment__block_screenshots_in_the_recents_list_and_inside_the_app">Block screenshots in the recents list and inside the app</string>
@@ -648,7 +665,7 @@
     <string name="PrivacySettingsFragment__signal_message_and_calls">Signal messages and calls, always relay calls, and sealed sender</string>
     <!-- Text shown when screen lock is not enabled -->
     <string name="ScreenLockSettingsFragment__off">Off</string>
-    <string name="preferences__auto_lock_signal_after_a_specified_time_interval_of_inactivity">Auto-lock Signal after a specified time interval of inactivity</string>
+    <string name="preferences__auto_lock_signal_after_a_specified_time_interval_of_inactivity">Auto-lock Ryft after a specified time interval of inactivity</string>
     <string name="preferences__change_passphrase">Change passphrase</string>
     <string name="preferences__change_your_passphrase">Change your passphrase</string>
     <!-- Legacy preference menu item to enable a passphrase screen lock that is only available to those who have previously had a passphrase -->
@@ -753,7 +770,7 @@
     <!-- Warning row in app settings shown when the user\'s backups subscription was already redeemed -->
     <string name="AppSettingsScreen__couldnt_redeem_your_backups_subscription">Couldn\'t redeem your backups subscription</string>
     <!-- App settings row that opens donations -->
-    <string name="AppSettingsScreen__donate_to_signal">Donate to Signal</string>
+    <string name="AppSettingsScreen__donate_to_signal">Support Signal</string>
     <!-- App settings row that opens internal-only preferences -->
     <string name="AppSettingsScreen__internal_preferences">Internal Preferences</string>
     <!-- App settings row that opens linked devices -->
@@ -941,9 +958,9 @@
     <!-- Explanation below the name, about and badges rows on the profile screen, saying who can see your profile -->
     <string name="CreateProfileActivity_signal_profiles_are_end_to_end_encrypted">Your profile and changes to it will be visible to people you message, contacts, and groups.</string>
     <!-- The title of a dialog prompting user to update to the latest version of Signal. -->
-    <string name="EditProfileFragment_deprecated_dialog_title">Update Signal</string>
+    <string name="EditProfileFragment_deprecated_dialog_title">Update Ryft</string>
     <!-- The body of a dialog prompting user to update to the latest version of Signal. -->
-    <string name="EditProfileFragment_deprecated_dialog_body">This version of Signal has expired. Update now to continue using Signal.</string>
+    <string name="EditProfileFragment_deprecated_dialog_body">This version of Ryft has expired. Update now to continue using Ryft.</string>
     <!-- The button on a dialog prompting user to update to the latest version of Signal. When clicked, the user will be taken to the store to update their app. -->
     <string name="EditProfileFragment_deprecated_dialog_update_button">Update</string>
     <!-- The title of a dialog informing the user that they cannot use this app feature when they are unregistered. -->
@@ -1095,7 +1112,7 @@
     <!-- Setting section title header for storage optimization -->
     <string name="ManageStorageSettingsFragment__on_device_storage">Signal storage</string>
     <!-- Setting row title for storage optimization -->
-    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Optimize Signal storage</string>
+    <string name="ManageStorageSettingsFragment__optimize_on_device_storage">Optimize Ryft storage</string>
     <!-- Setting row explanation for storage optimization -->
     <string name="ManageStorageSettingsFragment__unused_media_will_be_offloaded">Unused media will be offloaded, but can be downloaded from your backup anytime.</string>
     <!-- Settings section title header show above manage settings options for automatic chat history management (deleting) -->
@@ -1118,11 +1135,11 @@
     <string name="preferences_storage__delete_all_now">Delete all now</string>
     <!-- Dialog message for paid tier pending dialog -->
     <string name="ManageStorageSettingsFragment__storage_optimization_can_only_be_used">Storage optimization can only be used with the paid tier of Signal Secure Backups. Your backups subscription is still processing and not yet active. Please try again later.</string>
-    <!-- Title of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
+    <!-- Title of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
     <string name="ManageStorageSettingsFragment__media_will_be_removed_from_your_on_device_backup">Media will be removed from your on-device backup</string>
-    <!-- Body of a dialog shown when turning on "Optimize Signal storage" while on-device backups are enabled -->
-    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Turning on \"Optimize Signal storage\" will offload old media from your device. You can download it again any time. It will also remove old media from your on-device backup.</string>
-    <!-- Dialog action to confirm turning on "Optimize Signal storage" -->
+    <!-- Body of a dialog shown when turning on "Optimize Ryft storage" while on-device backups are enabled -->
+    <string name="ManageStorageSettingsFragment__turning_on_optimize_signal_storage_will_offload">Turning on \"Optimize Ryft storage\" will offload old media from your device. You can download it again any time. It will also remove old media from your on-device backup.</string>
+    <!-- Dialog action to confirm turning on "Optimize Ryft storage" -->
     <string name="ManageStorageSettingsFragment__turn_on">Turn on</string>
 
     <!-- MutedNotificationsScreen -->
@@ -1319,4 +1336,54 @@
     <string name="AppSettingsNavigation__you_will_lose_changes">You\'ll lose the changes you\'ve made.</string>
     <!-- Button in a dialog that throws away unsaved edits and leaves the screen they were made on in settings -->
     <string name="AppSettingsNavigation__discard">Discard</string>
+
+    <!-- RyftThemeScreen -->
+    <string name="RyftTheme__title">Theme</string>
+    <string name="RyftTheme__intro">Start with a preset, then fine-tune every color. Changes apply right away and only affect how Ryft looks, never how it connects or encrypts.</string>
+    <string name="RyftTheme__solid">Solid presets</string>
+    <string name="RyftTheme__gradient">Gradient presets</string>
+    <string name="RyftTheme__preview">Preview</string>
+    <string name="RyftTheme__preview_message">Your theme, your rules.</string>
+    <string name="RyftTheme__preview_incoming">Make it yours.</string>
+    <string name="RyftTheme__preview_outgoing">Looks good!</string>
+    <string name="RyftTheme__customize">Customize</string>
+    <string name="RyftTheme__base_theme">Base theme</string>
+    <string name="RyftTheme__accent_color">Accent color</string>
+    <string name="RyftTheme__background_color">Background color</string>
+    <string name="RyftTheme__surface_color">Surface color</string>
+    <string name="RyftTheme__text_color">Text color</string>
+    <string name="RyftTheme__gradient_header">Gradient header</string>
+    <string name="RyftTheme__gradient_header_description">Blend the gradient into the app\'s top bars</string>
+    <string name="RyftTheme__gradient_start">Gradient start</string>
+    <string name="RyftTheme__gradient_end">Gradient end</string>
+    <string name="RyftTheme__gradient_direction">Gradient direction</string>
+    <string name="RyftTheme__direction_vertical">Vertical</string>
+    <string name="RyftTheme__direction_diagonal">Diagonal</string>
+    <string name="RyftTheme__direction_horizontal">Horizontal</string>
+    <string name="RyftTheme__pure_black">Pure black</string>
+    <string name="RyftTheme__pure_black_description">Use a black background and nearly black surfaces in dark mode</string>
+    <string name="RyftTheme__corners">Corner style</string>
+    <string name="RyftTheme__corners_default">Default</string>
+    <string name="RyftTheme__corners_rounded">Rounded</string>
+    <string name="RyftTheme__corners_sharp">Sharp</string>
+    <string name="RyftTheme__reset">Reset theme</string>
+    <string name="RyftTheme__reset_description">Go back to the selected preset and the app\'s default colors</string>
+    <string name="RyftTheme__automatic">Automatic</string>
+    <string name="RyftTheme__color_picker_title">Pick a color</string>
+    <string name="RyftTheme__hue">Hue</string>
+    <string name="RyftTheme__saturation">Saturation</string>
+    <string name="RyftTheme__brightness">Brightness</string>
+    <string name="RyftTheme__hex">Hex</string>
+    <string name="RyftTheme__preset_ryft_blue">Ryft Blue</string>
+    <string name="RyftTheme__preset_violet">Violet</string>
+    <string name="RyftTheme__preset_emerald">Emerald</string>
+    <string name="RyftTheme__preset_amber">Amber</string>
+    <string name="RyftTheme__preset_rose">Rose</string>
+    <string name="RyftTheme__preset_slate">Slate</string>
+    <string name="RyftTheme__preset_aurora">Aurora</string>
+    <string name="RyftTheme__preset_sunset">Sunset</string>
+    <string name="RyftTheme__preset_ocean">Ocean</string>
+    <string name="RyftTheme__preset_nebula">Nebula</string>
+    <string name="RyftTheme__preset_mint">Mint</string>
+    <string name="RyftTheme__preset_candy">Candy</string>
 </resources>

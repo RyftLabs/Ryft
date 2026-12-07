@@ -4315,9 +4315,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">Fungua Signal</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">Tumia mipangilio ya kufunga skrini ya kifaa chako cha Android ili kuifungua Signal.</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">Screen lock imewashwa na Signal imeunganishwa salama na mipangilio ya ufungaji ya kifaa chako. Fungua Signal namna ile ile ambayo kwa kawaida hufungua simu yako, hii inaweza kuwa kwa Kufungua kwa Sura, Kufungua kwa Alama za Vidole, Nyuila, nenosiri au muundo.</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">Wasiliana Msaada</string>
@@ -7019,11 +7019,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"Ili uweze kurejesha hifadhi nakala yako, weka nakala mpya ya Signal. Fungua programu na uguse Rejesha hifadhi nakala, kisha tafuta faili ya hifadhi nakala."</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">Umewasha kipengele cha \"Boresha hifadhi ya Signal\". Ikiwa unataka kujumuisha picha na video zako zote kwenye hifadhi ya nakala ya kwenye kifaa chako, zima mipangilio hii.</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">Tazama mipangilio</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">Endelea bila kuzima</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->

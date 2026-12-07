@@ -4315,9 +4315,9 @@
 
     <!-- Title text shown when Signal is locked and needs to be unlocked -->
     <string name="prompt_passphrase_activity__unlock_signal">சிக்னலைத் திற</string>
-    <!-- Description text explaining how to unlock Signal -->
+    <!-- Description text explaining how to unlock Ryft -->
     <string name="prompt_passphrase_activity__use_your_android_device">சிக்னலைத திறக்க உங்கள் ஆண்ட்ராய்டு டிவைஸ் பூட்டு அமைப்புகளைப் பயன்படுத்தவும்.</string>
-    <!-- Text shown in a dialog that further explains how to unlock Signal by using the same unlocking methods that are used to unlock their own device -->
+    <!-- Text shown in a dialog that further explains how to unlock Ryft by using the same unlocking methods that are used to unlock their own device -->
     <string name="prompt_passphrase_activity__screen_lock_is_on">திரைப் பூட்டு இயக்கத்தில் உள்ளது மற்றும் உங்கள் டிவைஸ் பூட்டு அமைப்புகளுடன் சிக்னல் பாதுகாப்பாக உள்ளது. நீங்கள் வழக்கமாக உங்கள் ஃபோனைத் திறப்பது போலவே சிக்னலையும் அன்லாக் செய்யவும், இது முகம் கண்டறிதல், கைரேகை மூலம் திறத்தல், பின், கடவுச்சொல் அல்லது வடிவத்தைக் கொண்டு இருக்கலாம்.</string>
     <!-- Button in a dialog that will contact Signal support if pressed -->
     <string name="prompt_passphrase_activity__contact_support">ஆதரவைத் தொடர்பு கொள்க</string>
@@ -7019,11 +7019,11 @@
 
     <!-- Text describing how to restore a backup displayed on the on-device backups screen -->
     <string name="OnDeviceBackupsScreen__to_restore_a_backup">"காப்புப்பிரதியை மீட்டமைக்க, சிக்னலின் புதிய பிரதியை நிறுவவும். செயலியைத் திறந்து, காப்புப்பிரதியை மீட்டமை என்பதைத் தட்டி, பின்னர் காப்புப்பிரதி கோப்பைக் கண்டறியவும்."</string>
-    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Signal storage" is enabled, warning that optimized media won\'t be included -->
+    <!-- Body of a dialog shown when turning on on-device backups while "Optimize Ryft storage" is enabled, warning that optimized media won\'t be included -->
     <string name="OnDeviceBackupsScreen__you_have_optimize_signal_storage_on">நீங்கள் \"சிக்னல் சேமிப்பகத்தை மேம்படுத்து\" என்ற அம்சத்தை ஆன் செய்துள்ளீர்கள். சாதனத்திலுள்ள காப்புப்பிரதியில் அனைத்து ஊடகத்தையும் சேர்க்க விரும்பினால், இந்த அமைப்பை ஆஃப் செய்யவும்.</string>
-    <!-- Dialog action that takes the user to the "Optimize Signal storage" setting -->
+    <!-- Dialog action that takes the user to the "Optimize Ryft storage" setting -->
     <string name="OnDeviceBackupsScreen__view_setting">அமைப்பைக் காண்க</string>
-    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Signal storage" -->
+    <!-- Dialog action to proceed with turning on on-device backups without turning off "Optimize Ryft storage" -->
     <string name="OnDeviceBackupsScreen__continue_without_turning_off">ஆஃப் செய்யாமல் தொடர்க</string>
 
     <!-- Title of a megaphone shown to prompt the user to verify their recovery key -->
