@@ -95,6 +95,7 @@ import org.signal.core.ui.compose.split.PaneAnchor
 import org.signal.core.ui.compose.split.rememberListDetailPaneLayout
 import org.signal.core.ui.compose.split.rememberListDetailPaneMetrics
 import org.signal.core.ui.compose.systemBarsCompat
+import org.signal.core.ui.compose.theme.RyftTheme
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.ui.permissions.Permissions
 import org.signal.core.ui.rememberIsSplitPane
@@ -689,10 +690,15 @@ class MainActivity :
               )
         }
 
+        val appBackground = RyftTheme.appBackgroundBrush()
+        val backgroundModifier = if (appBackground != null) {
+          Modifier.background(appBackground)
+        } else {
+          Modifier.background(color = backgroundColor)
+        }
+
         BoxWithConstraints(
-          modifier = Modifier
-            .background(color = backgroundColor)
-            .then(modifier)
+          modifier = backgroundModifier.then(modifier)
         ) {
           content()
         }

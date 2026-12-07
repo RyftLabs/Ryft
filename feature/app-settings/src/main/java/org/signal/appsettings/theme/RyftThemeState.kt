@@ -5,8 +5,11 @@
 
 package org.signal.appsettings.theme
 
+import androidx.compose.ui.graphics.Color
 import org.signal.appsettings.appearance.AppearanceSettingsState
 import org.signal.core.ui.compose.theme.RyftCorners
+import org.signal.core.ui.compose.theme.RyftGradientStop
+import org.signal.core.ui.compose.theme.RyftTheme
 
 /**
  * Everything [RyftThemeScreen] needs to render. Colors are nullable on purpose: null means "use the app's normal color",
@@ -26,7 +29,9 @@ data class RyftThemeState(
   val text: Long? = null,
   val gradientStart: Long? = null,
   val gradientEnd: Long? = null,
+  val gradientStops: List<RyftGradientStop> = emptyList(),
   val gradientHeader: Boolean = false,
+  val gradientBackground: Boolean = true,
   val pureBlack: Boolean = false,
   val corners: RyftCorners = RyftCorners.DEFAULT,
   val gradientAngle: Int = VERTICAL_ANGLE,
@@ -47,6 +52,14 @@ data class RyftThemeState(
 
   val resolvedGradientEnd: Long
     get() = gradientEnd ?: preset.gradientEnd
+
+  /** The ordered points the editor and preview draw. Always has at least two points when a preset color exists. */
+  val resolvedGradientStops: List<RyftGradientStop>
+    get() = RyftTheme.normalizeGradientStops(
+      gradientStops = gradientStops,
+      fallbackStart = Color(resolvedGradientStart.toInt()),
+      fallbackEnd = Color(resolvedGradientEnd.toInt())
+    )
 
   /** The background the app is actually using right now, used as the starting point of the color picker. */
   val effectiveBackground: Long

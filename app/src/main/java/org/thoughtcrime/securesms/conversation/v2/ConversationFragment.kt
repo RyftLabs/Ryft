@@ -97,6 +97,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.ConversationLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.compose.ui.graphics.toArgb
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.android.material.datepicker.CalendarConstraints
@@ -131,6 +132,7 @@ import org.signal.core.models.recipients.RecipientId
 import org.signal.core.ui.BottomSheetUtil
 import org.signal.core.ui.compose.keyboard.KeyboardSheetAction
 import org.signal.core.ui.compose.keyboard.KeyboardSheetController
+import org.signal.core.ui.compose.theme.RyftTheme
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.ui.getWindowSizeClass
 import org.signal.core.ui.isSplitPane
@@ -192,6 +194,7 @@ import org.thoughtcrime.securesms.components.ConversationSearchBottomBar
 import org.thoughtcrime.securesms.components.HidingLinearLayout
 import org.thoughtcrime.securesms.components.InputPanel
 import org.thoughtcrime.securesms.components.ProgressCardDialogFragment
+import org.thoughtcrime.securesms.components.RotatableGradientDrawable
 import org.thoughtcrime.securesms.components.RotatedTiledDrawable
 import org.thoughtcrime.securesms.components.ScrollToPositionDelegate
 import org.thoughtcrime.securesms.components.SendButton
@@ -1003,6 +1006,7 @@ class ConversationFragment :
 
   override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
     conversationBackground = inflater.inflate(R.layout.v2_conversation_background, container, false)
+    applyRyftConversationBackground()
     conversationContent = if (args.conversationScreenType == ConversationScreenType.NORMAL) {
       CachedInflater.from(requireContext()).inflate(R.layout.v2_conversation_fragment, container, false)
     } else {
@@ -2456,6 +2460,29 @@ class ConversationFragment :
     backgroundBinding.conversationWallpaper.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.release_notes_background))
     backgroundBinding.conversationWallpaper.setImageDrawable(RotatedTiledDrawable(bitmap, -45f))
     backgroundBinding.conversationWallpaperDim.visible = false
+  }
+
+  /**
+   * Paints the Ryft app gradient under the conversation. A user-selected chat wallpaper is an ImageView above this
+   * root, so it still wins when present. The drawable is created once when the view is inflated instead of on every
+   * scroll frame.
+   */
+  private fun applyRyftConversationBackground() {
+    val style = RyftTheme.current ?: return
+    if (!style.useGradient || !style.gradientBackground) {
+      return
+    }
+
+    val stops = style.resolvedGradientStops()
+    if (stops.size < 2) {
+      return
+    }
+
+    conversationBackground.background = RotatableGradientDrawable(
+      style.gradientAngleDegrees,
+      stops.map { it.color.toArgb() }.toIntArray(),
+      stops.map { it.position }.toFloatArray()
+    )
   }
 
   private fun applyChatWallpaper(chatWallpaper: ChatWallpaper?) {

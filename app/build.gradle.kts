@@ -80,6 +80,7 @@ val selectableVariants = listOf(
   "playProdNonMinifiedMocked",
   "playProdBenchmark",
   "playProdRelease",
+  "playProdRyft",
   "playStagingDebug",
   "playStagingCanary",
   "playStagingSpinner",
@@ -392,6 +393,20 @@ android {
       buildConfigField("String", "BUILD_VARIANT_TYPE", "\"Release\"")
     }
 
+    // A shrink-wrapped, non-debuggable build signed with the debug key. This keeps the Ryft package name while
+    // dropping the debug-only native test library and R8's unused code, which matters on 4 GB phones.
+    create("ryft") {
+      initWith(getByName("release"))
+      isDefault = false
+      isDebuggable = false
+      isMinifyEnabled = true
+      isShrinkResources = true
+      applicationIdSuffix = ".ryft"
+      signingConfig = signingConfigs["debug"]
+      matchingFallbacks += "release"
+      buildConfigField("String", "BUILD_VARIANT_TYPE", "\"Ryft\"")
+    }
+
     create("spinner") {
       initWith(getByName("debug"))
       isDefault = false
@@ -576,7 +591,7 @@ androidComponents {
     }
 
     // Include the test-only library on non-release builds.
-    if (variant.buildType == "release") {
+    if (variant.buildType == "release" || variant.buildType == "ryft") {
       variant.packaging.jniLibs.excludes.add("**/libsignal_jni_testing.so")
       variant.androidResources.ignoreAssetsPatterns.add("libsignal-testing.md")
     }

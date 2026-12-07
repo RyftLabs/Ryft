@@ -11,6 +11,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalConfiguration
@@ -329,11 +330,17 @@ fun SignalTheme(
   content: @Composable () -> Unit
 ) {
   val ryftTheme = RyftTheme.current
-  val baseColorScheme = if (isDarkMode) darkColorScheme else lightColorScheme
-  val colorScheme = ryftTheme?.mergeWith(baseColorScheme, isDarkMode) ?: baseColorScheme
-  val baseExtendedColors = if (isDarkMode) darkExtendedColors else lightExtendedColors
-  val extendedColors = ryftTheme?.mergeExtended(baseExtendedColors, colorScheme, isDarkMode) ?: baseExtendedColors
-  val snackbarColors = if (isDarkMode) darkSnackbarColors else lightSnackbarColors
+  val colorScheme = remember(ryftTheme, isDarkMode) {
+    val base = if (isDarkMode) darkColorScheme else lightColorScheme
+    ryftTheme?.mergeWith(base, isDarkMode) ?: base
+  }
+  val extendedColors = remember(ryftTheme, colorScheme, isDarkMode) {
+    val base = if (isDarkMode) darkExtendedColors else lightExtendedColors
+    ryftTheme?.mergeExtended(base, colorScheme, isDarkMode) ?: base
+  }
+  val snackbarColors = remember(isDarkMode) {
+    if (isDarkMode) darkSnackbarColors else lightSnackbarColors
+  }
   val shapes = RyftTheme.shapesOrNull() ?: Shapes()
 
   ProvideIncognitoKeyboard(enabled = incognitoKeyboardEnabled) {

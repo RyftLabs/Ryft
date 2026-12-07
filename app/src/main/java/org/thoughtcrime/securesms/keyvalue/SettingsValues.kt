@@ -56,7 +56,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     const val RYFT_THEME_TEXT = "settings.ryft.theme.text"
     const val RYFT_THEME_GRADIENT_START = "settings.ryft.theme.gradient.start"
     const val RYFT_THEME_GRADIENT_END = "settings.ryft.theme.gradient.end"
+    const val RYFT_THEME_GRADIENT_STOPS = "settings.ryft.theme.gradient.stops"
     const val RYFT_THEME_GRADIENT_HEADER = "settings.ryft.theme.gradient.header"
+    const val RYFT_THEME_GRADIENT_BACKGROUND = "settings.ryft.theme.gradient.background"
     const val RYFT_THEME_GRADIENT_ANGLE = "settings.ryft.theme.gradient.angle"
     const val RYFT_THEME_PURE_BLACK = "settings.ryft.theme.pure.black"
     const val RYFT_THEME_CORNERS = "settings.ryft.theme.corners"
@@ -166,7 +168,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
       RYFT_THEME_TEXT,
       RYFT_THEME_GRADIENT_START,
       RYFT_THEME_GRADIENT_END,
+      RYFT_THEME_GRADIENT_STOPS,
       RYFT_THEME_GRADIENT_HEADER,
+      RYFT_THEME_GRADIENT_BACKGROUND,
       RYFT_THEME_GRADIENT_ANGLE,
       RYFT_THEME_PURE_BLACK,
       RYFT_THEME_CORNERS,
@@ -278,7 +282,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   var ryftThemeGradientStart: Long by longValue(RYFT_THEME_GRADIENT_START, -1L)
   var ryftThemeGradientEnd: Long by longValue(RYFT_THEME_GRADIENT_END, -1L)
 
+  var ryftThemeGradientStops: String by stringValue(RYFT_THEME_GRADIENT_STOPS, "")
   var ryftThemeGradientHeader: Boolean by booleanValue(RYFT_THEME_GRADIENT_HEADER, false)
+  var ryftThemeGradientBackground: Boolean by booleanValue(RYFT_THEME_GRADIENT_BACKGROUND, true)
   var ryftThemeGradientAngle: Int by integerValue(RYFT_THEME_GRADIENT_ANGLE, 135)
   var ryftThemePureBlack: Boolean by booleanValue(RYFT_THEME_PURE_BLACK, false)
   var ryftThemeCorners: String by stringValue(RYFT_THEME_CORNERS, "default")

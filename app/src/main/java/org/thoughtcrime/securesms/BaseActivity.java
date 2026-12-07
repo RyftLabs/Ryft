@@ -6,6 +6,8 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 
+import org.thoughtcrime.securesms.components.RyftWindowBackground;
+
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
@@ -38,12 +40,14 @@ public abstract class BaseActivity extends AppCompatActivity {
     logEvent("onCreate()");
     EdgeToEdge.enable(this);
     super.onCreate(savedInstanceState);
+    RyftWindowBackground.apply(this);
     AppStartup.getInstance().onCriticalRenderEventEnd();
   }
 
   @Override
   protected void onResume() {
     super.onResume();
+    RyftWindowBackground.apply(this);
     WindowUtil.initializeScreenshotSecurity(this, getWindow());
   }
 

@@ -7,15 +7,18 @@ package org.signal.appsettings.theme
 
 import android.graphics.Color as AndroidColor
 import androidx.annotation.VisibleForTesting
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -41,10 +44,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -63,6 +69,7 @@ import org.signal.core.ui.compose.SignalPreviewWrapper
 import org.signal.core.ui.compose.Texts
 import org.signal.core.ui.compose.theme.RyftContrast
 import org.signal.core.ui.compose.theme.RyftCorners
+import org.signal.core.ui.compose.theme.RyftGradientStop
 import org.signal.core.ui.compose.theme.RyftTheme
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -77,6 +84,9 @@ object RyftThemeTestTags {
   const val ROW_SURFACE = "row-surface"
   const val ROW_TEXT = "row-text"
   const val ROW_GRADIENT_HEADER = "row-gradient-header"
+  const val ROW_GRADIENT_BACKGROUND = "row-gradient-background"
+  const val ROW_GRADIENT_STOPS = "row-gradient-stops"
+  const val ROW_GRADIENT_ANGLE = "row-gradient-angle"
   const val ROW_GRADIENT_START = "row-gradient-start"
   const val ROW_GRADIENT_END = "row-gradient-end"
   const val ROW_GRADIENT_DIRECTION = "row-gradient-direction"
@@ -90,6 +100,16 @@ object RyftThemeTestTags {
   fun preset(preset: RyftThemePreset): String = "preset-" + preset.id
 }
 
+private enum class RyftPreviewMode {
+  MAIN,
+  CHAT
+}
+
+private data class GradientStopDialog(
+  val index: Int,
+  val initialColor: Long
+)
+
 /**
  * The Ryft theme editor: solid and gradient presets at the top, a live preview, and then every color the theme engine
  * understands. Every change is applied immediately, so the preview and the surrounding app update as the user edits.
@@ -100,6 +120,9 @@ fun RyftThemeScreen(
   onEvent: (RyftThemeEvent) -> Unit,
   modifier: Modifier = Modifier
 ) {
+  var previewMode by remember { mutableStateOf(RyftPreviewMode.MAIN) }
+  var gradientStopDialog by remember { mutableStateOf<GradientStopDialog?>(null) }
+
   Scaffolds.Settings(
     title = stringResource(R.string.RyftTheme__title),
     onNavigationClick = { onEvent(RyftThemeEvent.NavigateBackClicked) },
@@ -141,8 +164,16 @@ fun RyftThemeScreen(
 
       item {
         Texts.SectionHeader(stringResource(R.string.RyftTheme__preview))
+        Rows.RadioListRow(
+          text = "Preview",
+          labels = arrayOf("Main", "Chat"),
+          values = RyftPreviewMode.entries.map { it.name }.toTypedArray(),
+          selectedValue = previewMode.name,
+          onSelected = { previewMode = RyftPreviewMode.valueOf(it) }
+        )
         RyftThemePreview(
           state = state,
+          mode = previewMode,
           modifier = Modifier.padding(horizontal = 24.dp)
         )
       }
@@ -229,41 +260,36 @@ fun RyftThemeScreen(
 
       if (state.gradientHeader) {
         item {
-          ColorRow(
-            title = stringResource(R.string.RyftTheme__gradient_start),
-            label = colorLabel(state, ColorTarget.GRADIENT_START),
-            color = state.colorFor(ColorTarget.GRADIENT_START),
-            onClick = { onEvent(RyftThemeEvent.ColorRowClicked(ColorTarget.GRADIENT_START)) },
-            modifier = Modifier.testTag(RyftThemeTestTags.ROW_GRADIENT_START)
+          GradientStopsEditor(
+            stops = state.resolvedGradientStops,
+            onAdd = { position -> onEvent(RyftThemeEvent.GradientStopAdded(position)) },
+            onRemove = { onEvent(RyftThemeEvent.GradientStopRemoved(it)) },
+            onPosition = { index, position -> onEvent(RyftThemeEvent.GradientStopPositionChanged(index, position)) },
+            onColorClick = { index ->
+              val stop = state.resolvedGradientStops.getOrNull(index)
+              if (stop != null) {
+                gradientStopDialog = GradientStopDialog(index, stop.color.toArgb().toLong() and 0xFFFFFFFFL)
+              }
+            },
+            modifier = Modifier.testTag(RyftThemeTestTags.ROW_GRADIENT_STOPS)
           )
         }
 
         item {
-          ColorRow(
-            title = stringResource(R.string.RyftTheme__gradient_end),
-            label = colorLabel(state, ColorTarget.GRADIENT_END),
-            color = state.colorFor(ColorTarget.GRADIENT_END),
-            onClick = { onEvent(RyftThemeEvent.ColorRowClicked(ColorTarget.GRADIENT_END)) },
-            modifier = Modifier.testTag(RyftThemeTestTags.ROW_GRADIENT_END)
+          Rows.ToggleRow(
+            checked = state.gradientBackground,
+            text = "Gradient app background",
+            label = "Paint the main list and chat surfaces with the same gradient",
+            onCheckChanged = { onEvent(RyftThemeEvent.GradientBackgroundToggled(it)) },
+            modifier = Modifier.testTag(RyftThemeTestTags.ROW_GRADIENT_BACKGROUND)
           )
         }
 
         item {
-          Rows.RadioListRow(
-            text = stringResource(R.string.RyftTheme__gradient_direction),
-            labels = arrayOf(
-              stringResource(R.string.RyftTheme__direction_vertical),
-              stringResource(R.string.RyftTheme__direction_diagonal),
-              stringResource(R.string.RyftTheme__direction_horizontal)
-            ),
-            values = arrayOf(
-              RyftThemeState.VERTICAL_ANGLE.toString(),
-              RyftThemeState.DIAGONAL_ANGLE.toString(),
-              RyftThemeState.HORIZONTAL_ANGLE.toString()
-            ),
-            selectedValue = state.gradientAngle.toString(),
-            onSelected = { onEvent(RyftThemeEvent.GradientAngleSelected(it.toInt())) },
-            modifier = Modifier.testTag(RyftThemeTestTags.ROW_GRADIENT_DIRECTION)
+          GradientAngleEditor(
+            angle = state.gradientAngle,
+            onAngle = { onEvent(RyftThemeEvent.GradientAngleSelected(it)) },
+            modifier = Modifier.testTag(RyftThemeTestTags.ROW_GRADIENT_ANGLE)
           )
         }
       }
@@ -328,13 +354,29 @@ fun RyftThemeScreen(
     RyftThemeState.Dialog.None -> Unit
     is RyftThemeState.Dialog.ColorPicker -> {
       RyftColorPickerDialog(
-        target = dialog.target,
+        title = dialog.target.label(),
         initialColor = dialog.initialColor,
         onConfirm = { onEvent(RyftThemeEvent.ColorConfirmed(dialog.target, it)) },
         onClear = { onEvent(RyftThemeEvent.ColorCleared(dialog.target)) },
         onDismiss = { onEvent(RyftThemeEvent.DialogDismissed) }
       )
     }
+  }
+
+  gradientStopDialog?.let { dialog ->
+    RyftColorPickerDialog(
+      title = "Gradient point",
+      initialColor = dialog.initialColor,
+      onConfirm = {
+        onEvent(RyftThemeEvent.GradientStopColorChanged(dialog.index, it))
+        gradientStopDialog = null
+      },
+      onClear = {
+        onEvent(RyftThemeEvent.GradientStopRemoved(dialog.index))
+        gradientStopDialog = null
+      },
+      onDismiss = { gradientStopDialog = null }
+    )
   }
 }
 
@@ -421,30 +463,185 @@ private fun PresetItem(
 }
 
 @Composable
-private fun RyftThemePreview(state: RyftThemeState, modifier: Modifier = Modifier) {
+private fun GradientStopsEditor(
+  stops: List<RyftGradientStop>,
+  onAdd: (Float?) -> Unit,
+  onRemove: (Int) -> Unit,
+  onPosition: (Int, Float) -> Unit,
+  onColorClick: (Int) -> Unit,
+  modifier: Modifier = Modifier
+) {
+  Column(
+    modifier = modifier
+      .fillMaxWidth()
+      .padding(horizontal = 24.dp, vertical = 8.dp)
+  ) {
+    Text(
+      text = "Gradient points",
+      style = MaterialTheme.typography.titleMedium
+    )
+    Text(
+      text = "Tap a point to change its color. Tap the bar to add another point; drag a slider to move one.",
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+
+    Spacer(modifier = Modifier.height(12.dp))
+
+    Canvas(
+      modifier = Modifier
+        .fillMaxWidth()
+        .height(54.dp)
+        .clip(RoundedCornerShape(16.dp))
+        .pointerInput(stops) {
+          detectTapGestures { offset ->
+            val position = (offset.x / size.width.toFloat()).coerceIn(0f, 1f)
+            val nearest = stops.indices.minByOrNull { kotlin.math.abs(stops[it].position - position) }
+            if (nearest != null && kotlin.math.abs(stops[nearest].position - position) < 0.10f) {
+              onColorClick(nearest)
+            } else {
+              onAdd(position)
+            }
+          }
+        }
+    ) {
+      drawRect(brush = RyftTheme.gradientBrush(stops, 0f))
+      stops.forEach { stop ->
+        val center = Offset(stop.position * size.width, size.height / 2f)
+        drawCircle(Color.White, radius = 10.dp.toPx(), center = center)
+        drawCircle(stop.color, radius = 7.dp.toPx(), center = center)
+      }
+    }
+
+    Row(
+      verticalAlignment = Alignment.CenterVertically,
+      modifier = Modifier.fillMaxWidth()
+    ) {
+      Text(
+        text = "${stops.size} points",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+      Spacer(modifier = Modifier.weight(1f))
+      TextButton(
+        onClick = { onAdd(null) },
+        enabled = stops.size < 6
+      ) {
+        Text("Add point")
+      }
+    }
+
+    stops.forEachIndexed { index, stop ->
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth()
+      ) {
+        Box(
+          modifier = Modifier
+            .size(30.dp)
+            .clip(CircleShape)
+            .background(stop.color)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+            .clickable { onColorClick(index) }
+        )
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = "Point ${index + 1} · ${(stop.position * 100).roundToInt()}%",
+            style = MaterialTheme.typography.bodySmall
+          )
+          Slider(
+            value = stop.position,
+            onValueChange = { onPosition(index, it) },
+            valueRange = 0f..1f
+          )
+        }
+
+        if (stops.size > 2) {
+          TextButton(onClick = { onRemove(index) }) {
+            Text("Remove")
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun GradientAngleEditor(
+  angle: Int,
+  onAngle: (Int) -> Unit,
+  modifier: Modifier = Modifier
+) {
+  Column(
+    modifier = modifier
+      .fillMaxWidth()
+      .padding(horizontal = 24.dp, vertical = 8.dp)
+  ) {
+    Row(modifier = Modifier.fillMaxWidth()) {
+      Text("Gradient angle", style = MaterialTheme.typography.bodyLarge)
+      Spacer(modifier = Modifier.weight(1f))
+      Text(
+        text = "$angle°",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+    }
+
+    Slider(
+      value = angle.toFloat(),
+      onValueChange = { onAngle(it.roundToInt()) },
+      valueRange = 0f..360f
+    )
+
+    Row(
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      modifier = Modifier.fillMaxWidth()
+    ) {
+      listOf(0 to "Horizontal", 90 to "Vertical", 135 to "Diagonal").forEach { (degrees, label) ->
+        TextButton(onClick = { onAngle(degrees) }) {
+          Text(label)
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun RyftThemePreview(
+  state: RyftThemeState,
+  mode: RyftPreviewMode,
+  modifier: Modifier = Modifier
+) {
   val accent = Color(state.resolvedAccent.toInt())
-  val gradientStart = Color(state.resolvedGradientStart.toInt())
-  val gradientEnd = Color(state.resolvedGradientEnd.toInt())
+  val stops = state.resolvedGradientStops
   val surface = MaterialTheme.colorScheme.surface
   val headerBrush = if (state.gradientHeader) {
-    RyftTheme.appBarGradientBrush(gradientStart, gradientEnd, state.gradientAngle.toFloat(), surface)
+    RyftTheme.appBarGradientBrush(stops, state.gradientAngle.toFloat(), surface)
   } else {
     SolidColor(accent)
   }
   val onHeader = if (state.gradientHeader) {
-    val colors = RyftTheme.appBarGradientColors(gradientStart, gradientEnd, surface)
-    onColor(lerp(colors[0], colors[1], 0.5f))
+    val colors = RyftTheme.appBarGradientColors(stops, surface)
+    onColor(lerp(colors.first(), colors.last(), 0.5f))
   } else {
     onColor(accent)
+  }
+  val appBackground = if (state.gradientHeader && state.gradientBackground) {
+    RyftTheme.backgroundBrush(stops, state.gradientAngle.toFloat(), surface)
+  } else {
+    SolidColor(MaterialTheme.colorScheme.surfaceContainerLow)
   }
 
   Surface(
     modifier = modifier.fillMaxWidth(),
     shape = RoundedCornerShape(24.dp),
-    color = MaterialTheme.colorScheme.surfaceContainerLow,
+    color = Color.Transparent,
     tonalElevation = 1.dp
   ) {
-    Column {
+    Column(modifier = Modifier.background(appBackground)) {
       Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -453,6 +650,11 @@ private fun RyftThemePreview(state: RyftThemeState, modifier: Modifier = Modifie
           .background(headerBrush)
           .padding(horizontal = 16.dp)
       ) {
+        if (mode == RyftPreviewMode.CHAT) {
+          Text("‹", color = onHeader, style = MaterialTheme.typography.headlineSmall)
+          Spacer(modifier = Modifier.width(8.dp))
+        }
+
         Box(
           contentAlignment = Alignment.Center,
           modifier = Modifier
@@ -461,7 +663,7 @@ private fun RyftThemePreview(state: RyftThemeState, modifier: Modifier = Modifie
             .background(Color.White.copy(alpha = 0.22f))
         ) {
           Text(
-            text = "R",
+            text = if (mode == RyftPreviewMode.MAIN) "R" else "A",
             color = onHeader,
             style = MaterialTheme.typography.titleMedium
           )
@@ -470,7 +672,7 @@ private fun RyftThemePreview(state: RyftThemeState, modifier: Modifier = Modifie
         Spacer(modifier = Modifier.width(12.dp))
 
         Text(
-          text = "Ryft",
+          text = if (mode == RyftPreviewMode.MAIN) "Ryft" else "Alex",
           color = onHeader,
           style = MaterialTheme.typography.titleMedium
         )
@@ -484,36 +686,102 @@ private fun RyftThemePreview(state: RyftThemeState, modifier: Modifier = Modifie
         )
       }
 
-      Column(
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+      if (mode == RyftPreviewMode.MAIN) {
+        PreviewMainContent(accent)
+      } else {
+        PreviewChatContent(accent, onHeader)
+      }
+    }
+  }
+}
+
+@Composable
+private fun PreviewMainContent(accent: Color) {
+  Column(
+    verticalArrangement = Arrangement.spacedBy(2.dp),
+    modifier = Modifier
+      .fillMaxWidth()
+      .padding(horizontal = 12.dp, vertical = 8.dp)
+  ) {
+    listOf("Maya" to "See you at 7", "Design" to "The new gradient looks great", "Sam" to "Thanks!").forEach { (name, message) ->
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
           .fillMaxWidth()
-          .padding(16.dp)
+          .clip(RoundedCornerShape(14.dp))
+          .padding(horizontal = 8.dp, vertical = 10.dp)
       ) {
-        Text(
-          text = stringResource(R.string.RyftTheme__preview_message),
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-          style = MaterialTheme.typography.bodyMedium
+        Box(
+          modifier = Modifier
+            .size(34.dp)
+            .clip(CircleShape)
+            .background(accent.copy(alpha = 0.82f))
         )
-
-        Row(modifier = Modifier.fillMaxWidth()) {
-          PreviewBubble(
-            text = stringResource(R.string.RyftTheme__preview_incoming),
-            background = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        Spacer(modifier = Modifier.width(10.dp))
+        Column(modifier = Modifier.weight(1f)) {
+          Text(name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+          Text(
+            message,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1
           )
         }
+        Text("now", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+    }
+  }
+}
 
-        Row(
-          horizontalArrangement = Arrangement.End,
-          modifier = Modifier.fillMaxWidth()
-        ) {
-          PreviewBubble(
-            text = stringResource(R.string.RyftTheme__preview_outgoing),
-            background = accent,
-            contentColor = onColor(accent)
-          )
-        }
+@Composable
+private fun PreviewChatContent(accent: Color, onHeader: Color) {
+  Column(
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+    modifier = Modifier
+      .fillMaxWidth()
+      .padding(12.dp)
+  ) {
+    Row(modifier = Modifier.fillMaxWidth()) {
+      PreviewBubble(
+        text = stringResource(R.string.RyftTheme__preview_incoming),
+        background = MaterialTheme.colorScheme.surfaceVariant,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+    }
+
+    Row(
+      horizontalArrangement = Arrangement.End,
+      modifier = Modifier.fillMaxWidth()
+    ) {
+      PreviewBubble(
+        text = stringResource(R.string.RyftTheme__preview_outgoing),
+        background = accent,
+        contentColor = onColor(accent)
+      )
+    }
+
+    Row(
+      verticalAlignment = Alignment.CenterVertically,
+      modifier = Modifier
+        .fillMaxWidth()
+        .clip(RoundedCornerShape(20.dp))
+        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f))
+        .padding(horizontal = 14.dp, vertical = 10.dp)
+    ) {
+      Text(
+        text = "Message",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.weight(1f)
+      )
+      Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+          .size(28.dp)
+          .clip(CircleShape)
+          .background(accent)
+      ) {
+        Text("↑", color = onHeader, style = MaterialTheme.typography.bodyMedium)
       }
     }
   }
@@ -581,7 +849,7 @@ private fun colorLabel(state: RyftThemeState, target: ColorTarget): String {
  */
 @Composable
 private fun RyftColorPickerDialog(
-  target: ColorTarget,
+  title: String,
   initialColor: Long,
   onConfirm: (Long) -> Unit,
   onClear: () -> Unit,
@@ -632,7 +900,7 @@ private fun RyftColorPickerDialog(
           Spacer(modifier = Modifier.width(16.dp))
 
           Text(
-            text = target.label(),
+            text = title,
             style = MaterialTheme.typography.titleMedium
           )
         }

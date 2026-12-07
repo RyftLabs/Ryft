@@ -28,8 +28,9 @@ It is a **personal-use fork**, not a replacement service. Ryft does not run its 
 
 | Area | What you get |
 | --- | --- |
-| **Theme studio** | A new **Theme** screen in Settings with **6 solid** and **6 gradient** presets. |
-| **Full customization** | Accent, background, surface, text, gradient start/end, gradient direction, gradient headers, pure black, corner style, reset, and an HSV + hex color picker. |
+| **Theme studio** | A new **Theme** screen in Settings with **6 solid** and **6 gradient** presets, plus a multi-point gradient editor. |
+| **Full customization** | Accent, background, surface, text, multi-point gradient colors, gradient angle, an app-wide gradient background, gradient headers, pure black, corner style, reset, and an HSV + hex color picker. |
+| **Main and chat previews** | A Main/Chat toggle shows the gradient on the conversation list and on a chat mock before you apply it. |
 | **Readable by design** | Text colors are selected using real WCAG contrast ratios, with a 4.5:1 floor for secondary text. |
 | **Ten app icons** | Aurora, Sunset, Tide, Ember, Forest, Mono, Bubble, Neon, Sand, and Cosmos colorways. Android 8.0+ can switch between them. |
 | **Ryft identity** | Ryft app name, launcher icons, notification marks, lock-screen copy, call labels, update prompts, and self-referential UI strings. |
@@ -47,11 +48,12 @@ The Theme screen is a native part of Ryft’s settings, not a separate launcher 
 - **Solid presets:** Ryft Blue, Violet, Emerald, Amber, Rose, Slate.
 - **Gradient presets:** Aurora, Sunset, Ocean, Nebula, Mint, Candy.
 - **Custom colors:** accent, background, surface, and primary text.
-- **Gradient controls:** header gradient, start color, end color, vertical / diagonal / horizontal direction.
+- **Gradient points:** tap the bar to add a point exactly where you tap. Each point is a color; drag its slider to move it, tap it to recolor it, and remove points you do not want. The app interpolates a smooth gradient between them.
+- **Gradient controls:** app-wide gradient background, header gradient, gradient angle, and vertical / diagonal / horizontal presets.
 - **Extra controls:** pure black in dark mode, rounded or sharp corners, reset to the selected preset.
 - **Color picker:** HSV sliders plus a hex field for exact colors.
 
-Theme values are stored as key-value settings. They do not alter the message database, encryption, networking, or account data. Legacy XML screens — registration, passphrase, and some call screens — keep their original Signal colors; this is a deliberate limit to avoid changing the core.
+Theme values are stored as key-value settings. They do not alter the message database, encryption, networking, or account data. The gradient is painted under the main list, conversations, and activity window backgrounds, including settings and profile screens. A custom chat wallpaper still wins inside that chat. Registration, passphrase, and some call screens keep their original Signal colors; this is a deliberate limit to avoid changing the core.
 
 <div align="center">
   <img src="docs/images/ryft-icons.svg" alt="Ryft icon pack — ten rounded app icon colorways." width="100%" />
@@ -88,22 +90,24 @@ The theme engine lives in `core/ui` and merges user overrides into the Material 
 
 ## Install
 
-Prebuilt APKs are collected in the local **[`apks/`](apks/)** drop folder. The debug builds are for personal testing; they are not Play Store or production releases.
+Prebuilt APKs are collected in the local **[`apks/`](apks/)** drop folder. The optimized builds are for personal testing; they are not Play Store or production releases.
 
 | Device | APK |
 | --- | --- |
-| Modern Android phones (recommended) | `Ryft-8.38.2-arm64-v8a-debug.apk` |
-| Older 32-bit ARM phones | `Ryft-8.38.2-armeabi-v7a-debug.apk` |
-| Any Android device / emulator | `Ryft-8.38.2-universal-debug.apk` |
-| x86_64 emulator | `Ryft-8.38.2-x86_64-debug.apk` |
-| x86 emulator | `Ryft-8.38.2-x86-debug.apk` |
+| Modern Android phones, including Galaxy A15 (recommended) | `Ryft-8.38.2-arm64-v8a-ryft.apk` |
+| Older 32-bit ARM phones | `Ryft-8.38.2-armeabi-v7a-ryft.apk` |
+| Any Android device / emulator | `Ryft-8.38.2-universal-ryft.apk` |
+| x86_64 emulator | `Ryft-8.38.2-x86_64-ryft.apk` |
+| x86 emulator | `Ryft-8.38.2-x86-ryft.apk` |
+
+The `ryft` build type is R8-minified, resource-shrunk, non-debuggable, and signed with the project debug key. It drops the debug-only `libsignal_jni_testing.so` (162 MB) and unminified code, which makes the arm64 APK about half the size of the old debug build.
 
 ```bash
-adb install -r apks/Ryft-8.38.2-arm64-v8a-debug.apk
+adb install -r apks/Ryft-8.38.2-arm64-v8a-ryft.apk
 ```
 
 - Ryft uses the `.ryft` application ID and can be installed alongside official Signal.
-- The APKs are **debug-signed**. Android may show a debug-build warning. If you already have a Ryft debug build signed with a different key, uninstall it first.
+- The APKs are **debug-signed** even though they are not debuggable. Android may show a debug-build warning. If you already have a Ryft debug build signed with a different key, uninstall it first.
 - There are no automatic updates. Install a new APK manually when you build one.
 - APK binaries are **not committed to this Git repository** because GitHub rejects individual files over 100 MB. They live in the local `apks/` folder; build from source or attach them to a release yourself.
 
@@ -115,11 +119,11 @@ Ryft uses the upstream Signal Android Gradle project. You need a working Android
 git clone https://github.com/RyftLabs/Ryft.git
 cd Ryft
 
-# One debug APK for your connected device / emulator
-./gradlew :Signal-Android:assemblePlayProdDebug
+# Optimized, minified APK for your connected device / emulator
+./gradlew :Signal-Android:assemblePlayProdRyft
 
-# Or build a specific ABI
-./gradlew :Signal-Android:assemblePlayProdDebug -Pandroid.injected.build.abi=arm64-v8a
+# Debug APK, if you need a debuggable build
+./gradlew :Signal-Android:assemblePlayProdDebug
 ```
 
 The app module is named `Signal-Android` in the Gradle task path. The debug variant carries the `.ryft` application ID suffix and the Ryft display name.

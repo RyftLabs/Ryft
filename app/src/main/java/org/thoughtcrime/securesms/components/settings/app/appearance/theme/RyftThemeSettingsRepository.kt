@@ -9,7 +9,9 @@ import org.signal.appsettings.appearance.AppearanceSettingsState
 import org.signal.appsettings.theme.ColorTarget
 import org.signal.appsettings.theme.RyftThemePreset
 import org.signal.appsettings.theme.RyftThemeState
+import androidx.compose.ui.graphics.toArgb
 import org.signal.core.ui.compose.theme.RyftCorners
+import org.signal.core.ui.compose.theme.RyftGradientStop
 import org.thoughtcrime.securesms.components.settings.app.appearance.toAppearanceTheme
 import org.thoughtcrime.securesms.components.settings.app.appearance.toSettingsTheme
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -38,7 +40,9 @@ object RyftThemeSettingsRepository {
       text = settings.ryftThemeText.takeIf { it > 0 },
       gradientStart = settings.ryftThemeGradientStart.takeIf { it > 0 },
       gradientEnd = settings.ryftThemeGradientEnd.takeIf { it > 0 },
+      gradientStops = parseGradientStops(settings.ryftThemeGradientStops),
       gradientHeader = settings.ryftThemeGradientHeader,
+      gradientBackground = settings.ryftThemeGradientBackground,
       pureBlack = settings.ryftThemePureBlack,
       corners = RyftCorners.fromKey(settings.ryftThemeCorners),
       gradientAngle = settings.ryftThemeGradientAngle
@@ -51,6 +55,7 @@ object RyftThemeSettingsRepository {
     settings.ryftThemePreset = preset.id
     clearColorOverrides()
     settings.ryftThemeGradientHeader = preset.isGradient
+    settings.ryftThemeGradientBackground = true
 
     RyftThemeManager.refresh()
   }
@@ -81,6 +86,16 @@ object RyftThemeSettingsRepository {
     RyftThemeManager.refresh()
   }
 
+  fun setGradientBackground(enabled: Boolean) {
+    SignalStore.settings.ryftThemeGradientBackground = enabled
+    RyftThemeManager.refresh()
+  }
+
+  fun setGradientStops(stops: List<RyftGradientStop>) {
+    SignalStore.settings.ryftThemeGradientStops = encodeGradientStops(stops)
+    RyftThemeManager.refresh()
+  }
+
   fun setPureBlack(enabled: Boolean) {
     SignalStore.settings.ryftThemePureBlack = enabled
     RyftThemeManager.refresh()
@@ -102,7 +117,9 @@ object RyftThemeSettingsRepository {
     val preset = RyftThemePreset.fromId(settings.ryftThemePreset)
 
     clearColorOverrides()
+    settings.ryftThemeGradientStops = ""
     settings.ryftThemeGradientHeader = preset.isGradient
+    settings.ryftThemeGradientBackground = true
     settings.ryftThemePureBlack = false
     settings.ryftThemeCorners = RyftCorners.DEFAULT.key()
     settings.ryftThemeGradientAngle = RyftThemeState.DIAGONAL_ANGLE
@@ -119,5 +136,24 @@ object RyftThemeSettingsRepository {
     settings.ryftThemeText = NO_COLOR
     settings.ryftThemeGradientStart = NO_COLOR
     settings.ryftThemeGradientEnd = NO_COLOR
+    settings.ryftThemeGradientStops = ""
+  }
+
+  private fun parseGradientStops(raw: String): List<RyftGradientStop> {
+    if (raw.isBlank()) {
+      return emptyList()
+    }
+
+    return raw.split(';').mapNotNull { entry ->
+      val position = entry.substringBefore(':', "").toFloatOrNull() ?: return@mapNotNull null
+      val color = entry.substringAfter(':', "").toLongOrNull(16) ?: return@mapNotNull null
+      if (color <= 0L) null else RyftGradientStop(position.coerceIn(0f, 1f), androidx.compose.ui.graphics.Color(color.toInt()))
+    }
+  }
+
+  private fun encodeGradientStops(stops: List<RyftGradientStop>): String {
+    return stops.joinToString(";") { stop ->
+      String.format(java.util.Locale.US, "%.4f:%08X", stop.position, stop.color.toArgb())
+    }
   }
 }

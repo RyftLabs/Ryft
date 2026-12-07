@@ -34,6 +34,21 @@ sealed interface RyftThemeEvent {
   /** The user turned the gradient app bar on or off. */
   data class GradientHeaderToggled(val enabled: Boolean) : RyftThemeEvent
 
+  /** The user turned the app-wide gradient background on or off. */
+  data class GradientBackgroundToggled(val enabled: Boolean) : RyftThemeEvent
+
+  /** The user added a point to the gradient at [position], or asked for the widest gap when it is null. */
+  data class GradientStopAdded(val position: Float? = null) : RyftThemeEvent
+
+  /** The user removed the point at [index]. */
+  data class GradientStopRemoved(val index: Int) : RyftThemeEvent
+
+  /** The user moved the point at [index] to [position] (0..1). */
+  data class GradientStopPositionChanged(val index: Int, val position: Float) : RyftThemeEvent
+
+  /** The user picked a new color for the point at [index]. */
+  data class GradientStopColorChanged(val index: Int, val argb: Long) : RyftThemeEvent
+
   /** The user asked for a pure black background in dark mode. */
   data class PureBlackToggled(val enabled: Boolean) : RyftThemeEvent
 

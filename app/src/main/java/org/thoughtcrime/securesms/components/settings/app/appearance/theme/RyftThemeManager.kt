@@ -9,6 +9,7 @@ import android.content.Context
 import androidx.compose.ui.graphics.Color
 import org.signal.appsettings.theme.RyftThemePreset
 import org.signal.core.ui.compose.theme.RyftCorners
+import org.signal.core.ui.compose.theme.RyftGradientStop
 import org.signal.core.ui.compose.theme.RyftTheme
 import org.signal.core.ui.compose.theme.RyftThemeStyle
 import org.thoughtcrime.securesms.keyvalue.SignalStore
@@ -46,7 +47,9 @@ object RyftThemeManager {
         text = colorOrNull(settings.ryftThemeText),
         gradientStart = Color(gradientStart.toInt()),
         gradientEnd = Color(gradientEnd.toInt()),
+        gradientStops = parseGradientStops(settings.ryftThemeGradientStops),
         useGradient = settings.ryftThemeGradientHeader,
+        gradientBackground = settings.ryftThemeGradientBackground,
         gradientAngleDegrees = settings.ryftThemeGradientAngle.toFloat(),
         pureBlack = settings.ryftThemePureBlack,
         corners = RyftCorners.fromKey(settings.ryftThemeCorners)
@@ -57,4 +60,26 @@ object RyftThemeManager {
   private fun resolve(value: Long, fallback: Long): Long = if (value > 0) value else fallback
 
   private fun colorOrNull(value: Long): Color? = if (value > 0) Color(value.toInt()) else null
+
+  /**
+   * Gradient points are stored as compact `position:ARGB` pairs. A malformed value is ignored rather than taking the
+   * app down; the preset's start/end colors remain the fallback.
+   */
+  private fun parseGradientStops(value: String): List<RyftGradientStop> {
+    if (value.isBlank()) {
+      return emptyList()
+    }
+
+    return value.split(';').mapNotNull { entry ->
+      val positionText = entry.substringBefore(':', missingDelimiterValue = "")
+      val colorText = entry.substringAfter(':', missingDelimiterValue = "")
+      val position = positionText.toFloatOrNull() ?: return@mapNotNull null
+      val color = colorText.toLongOrNull(16) ?: return@mapNotNull null
+      if (color <= 0L) {
+        null
+      } else {
+        RyftGradientStop(position.coerceIn(0f, 1f), Color(color.toInt()))
+      }
+    }
+  }
 }
